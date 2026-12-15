@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import SiteLayout from "./components/SiteLayout";
+import HomePage from "./pages/HomePage";
 
 const pages = [
   { path: "/", title: "Home" },
@@ -44,9 +45,12 @@ export default function App() {
       <RouteTitle />
       <Routes>
         <Route element={<SiteLayout />}>
-          {pages.map(({ path, title }) => (
+          <Route element={<HomePage />} path="/" />
+          {pages
+            .filter(({ path }) => path !== "/")
+            .map(({ path, title }) => (
             <Route element={<PlaceholderPage title={title} />} key={path} path={path} />
-          ))}
+            ))}
           <Route element={<Navigate replace to="/" />} path="*" />
         </Route>
       </Routes>
