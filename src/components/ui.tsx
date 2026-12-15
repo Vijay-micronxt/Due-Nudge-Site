@@ -109,6 +109,14 @@ export function IconBadge({
   );
 }
 
+export function SampleDataLabel() {
+  return (
+    <span className="inline-flex rounded bg-blue-50 px-2.5 py-1 text-xs font-semibold text-brand">
+      Sample data
+    </span>
+  );
+}
+
 export function Card({
   children,
   className = "",
@@ -121,24 +129,5 @@ export function Card({
     >
       {children}
     </div>
-  );
-}
-
-export function StatusBadge({
-  status,
-}: {
-  status: "Available" | "Coming soon";
-}) {
-  const available = status === "Available";
-
-  return (
-    <span
-      className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium ${
-        available ? "bg-green-50 text-green-800" : "bg-grey text-secondary"
-      }`}
-    >
-      {available && <span aria-hidden="true" className="size-2 rounded-full bg-green" />}
-      {status}
-    </span>
   );
 }

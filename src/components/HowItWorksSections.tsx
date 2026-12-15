@@ -5,14 +5,21 @@ import {
   ClipboardCheck,
   PlugZap,
 } from "lucide-react";
-import { Card, IconBadge, Section, SectionHeading, StatusBadge } from "./ui";
+import {
+  Card,
+  IconBadge,
+  SampleDataLabel,
+  Section,
+  SectionHeading,
+} from "./ui";
+import { integrationGroups } from "../config/site";
 
 export const processSteps = [
   {
-    title: "Connect your accounting system",
-    summary: "ERPNext today; more systems coming soon. Keep working where you do now.",
+    title: "Connect your ERP or accounting system",
+    summary: "Connect through an appropriate connector, API or scheduled export.",
     description:
-      "ERPNext is available today; Tally, Busy, Zoho Books, Odoo and custom ERPs are coming soon. Due Nudge reads customers, invoices and payments, so your team can keep working in the system it already uses.",
+      "Due Nudge reads customers, invoices and payments from your ERP or accounting system, so your team can keep working in the system it already uses.",
   },
   {
     title: "Pick your reminder stages",
@@ -45,16 +52,20 @@ const stepIcons = [PlugZap, CalendarDays, ClipboardCheck, CircleCheck];
 function StepMockup({ index }: { index: number }) {
   if (index === 0) {
     return (
-      <Card aria-label="Accounting system connection example" className="bg-white">
-        <div className="flex items-center justify-between gap-3">
-          <span className="font-semibold text-ink">ERPNext</span>
-          <StatusBadge status="Available" />
+      <Card aria-label="ERP and accounting system connections" className="bg-white">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <h3 className="font-semibold text-ink">Connected systems</h3>
+          <SampleDataLabel />
         </div>
-        <div className="mt-5 grid grid-cols-3 gap-2 text-center text-xs text-secondary">
-          {["Customers", "Invoices", "Payments"].map((item) => (
-            <span className="rounded bg-grey px-2 py-3" key={item}>
-              {item}
-            </span>
+        <div className="space-y-4">
+          {integrationGroups.map(({ title, systems }) => (
+            <div key={title}>
+              <p className="mb-1 text-xs font-semibold text-ink">{title}</p>
+              <p className="text-xs leading-relaxed text-secondary">
+                {systems.map(({ name }) => name).join(" · ")}
+                {title === "Custom / in-house ERP" && " · API or scheduled export"}
+              </p>
+            </div>
           ))}
         </div>
       </Card>
@@ -64,9 +75,10 @@ function StepMockup({ index }: { index: number }) {
   if (index === 1) {
     return (
       <Card aria-label="Reminder stages example" className="bg-white">
-        <p className="mb-4 text-sm font-semibold text-ink">
-          Customer group: [Group]
-        </p>
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <p className="text-sm font-semibold text-ink">Customer group: Standard terms</p>
+          <SampleDataLabel />
+        </div>
         <ol className="space-y-3">
           {["3 days before", "Due date", "Final notice"].map((stage, stageIndex) => (
             <li className="flex items-center gap-3" key={stage}>
@@ -88,13 +100,11 @@ function StepMockup({ index }: { index: number }) {
       <Card aria-label="Reminder review example" className="bg-white">
         <div className="flex items-center justify-between gap-3">
           <p className="text-sm font-semibold text-ink">Review reminder</p>
-          <span className="rounded bg-blue-50 px-2 py-1 text-xs font-medium text-brand">
-            Sample data
-          </span>
+          <SampleDataLabel />
         </div>
         <div className="mt-4 border-y border-line py-3">
-          <p className="text-sm text-ink">[Customer name]</p>
-          <p className="mt-1 text-sm font-medium text-ink">₹[Amount]</p>
+          <p className="text-sm text-ink">Northwind Distribution Ltd</p>
+          <p className="mt-1 text-sm font-medium text-ink">£18,420.00</p>
         </div>
         <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
           <span className="rounded bg-brand px-3 py-2 text-white">Approve</span>
@@ -108,10 +118,13 @@ function StepMockup({ index }: { index: number }) {
   return (
     <Card aria-label="Payment and reminder status example" className="bg-white">
       <div className="flex items-center justify-between gap-3 border-b border-line pb-4">
-        <span className="text-sm font-medium text-ink">Payment link</span>
-        <span className="rounded bg-blue-50 px-3 py-1.5 text-xs font-semibold text-brand">
-          Pay now
-        </span>
+        <div>
+          <p className="text-sm font-semibold text-ink">Brightline Retail GmbH</p>
+          <p className="mt-1 text-xs text-secondary">
+            Invoice INV-2026-0877 · €9,860.50
+          </p>
+        </div>
+        <SampleDataLabel />
       </div>
       <div className="flex items-center gap-3 pt-4">
         <span className="flex size-8 items-center justify-center rounded-full bg-green-50 text-green">

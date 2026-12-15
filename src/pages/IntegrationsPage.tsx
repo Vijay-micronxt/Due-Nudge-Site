@@ -1,37 +1,19 @@
 import { ArrowRight, PlugZap } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Button, Card, IconBadge, Section, SectionHeading, StatusBadge } from "../components/ui";
-
-const integrations = [
-  {
-    name: "ERPNext",
-    status: "Available" as const,
-    description:
-      "Installs as an app; reads invoices, credit notes and payments in real time.",
-  },
-  { name: "Tally", status: "Coming soon" as const, description: "Connection planned." },
-  { name: "Busy", status: "Coming soon" as const, description: "Connection planned." },
-  {
-    name: "Zoho Books",
-    status: "Coming soon" as const,
-    description: "Connection planned.",
-  },
-  { name: "Odoo", status: "Coming soon" as const, description: "Connection planned." },
-  {
-    name: "Custom / in-house ERP",
-    status: "Coming soon" as const,
-    description: "Connect through an API or a scheduled export.",
-  },
-];
+import { Button, Card, IconBadge, Section, SectionHeading } from "../components/ui";
+import {
+  connectorAvailabilityNote,
+  integrationGroups,
+} from "../config/site";
 
 const connectionSteps = [
   {
     title: "Connect",
-    text: "Connect with an app, API or scheduled export.",
+    text: "Choose an appropriate connector, API or scheduled export for your system.",
   },
   {
     title: "Read",
-    text: "Due Nudge reads customers, invoices and payments.",
+    text: "Due Nudge reads customers, invoices and payments from your system.",
   },
   {
     title: "Stay in sync",
@@ -47,34 +29,49 @@ export default function IntegrationsPage() {
           Integrations
         </p>
         <h1 className="max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
-          Works with the system you already use
+          Connect to the ERP or accounting system you already run
         </h1>
         <p className="mt-4 max-w-3xl text-secondary">
-          Due Nudge reads customers, invoices and payments from your accounting
-          system, sends reminders, and stops when payment is recorded there. You
-          don&apos;t re-enter anything.
+          Due Nudge reads customers, invoices and payments from your system, sends
+          reminders, and stops when payment is recorded there. Your finance team
+          continues working in its existing system.
         </p>
       </Section>
-      <Section>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {integrations.map(({ name, status, description }) => (
-            <Card className="flex h-full flex-col" key={name}>
-              <div className="flex items-start justify-between gap-3">
-                <h2 className="text-lg font-semibold text-ink">{name}</h2>
-                <StatusBadge status={status} />
+      <Section className="pt-4 sm:pt-6">
+        <div className="space-y-10">
+          {integrationGroups.map(({ title, systems }) => (
+            <section aria-labelledby={`group-${title}`} key={title}>
+              <h2
+                className="mb-4 text-xl font-semibold text-ink"
+                id={`group-${title}`}
+              >
+                {title}
+              </h2>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {systems.map(({ name, demoSystem }) => (
+                  <Card className="flex h-full flex-col" key={name}>
+                    <h3 className="text-lg font-semibold text-ink">{name}</h3>
+                    <p className="mt-3 flex-1 text-sm text-secondary">
+                      {demoSystem === "Custom / in-house"
+                        ? "Connect via API or scheduled export."
+                        : "Discuss the connector for your system, edition and region with our team."}
+                    </p>
+                    <Link
+                      className="mt-4 inline-flex min-h-11 items-center self-start text-sm font-semibold text-brand hover:text-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                      to={`/demo?system=${encodeURIComponent(demoSystem)}`}
+                    >
+                      Talk to us about {name}
+                      <span aria-hidden="true" className="ml-1">→</span>
+                    </Link>
+                  </Card>
+                ))}
               </div>
-              <p className="mt-3 flex-1 text-sm text-secondary">{description}</p>
-              {status === "Coming soon" && (
-                <Link
-                  className="mt-3 inline-flex min-h-11 items-center self-start text-sm font-semibold text-brand hover:text-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                  to={`/demo?system=${encodeURIComponent(name)}`}
-                >
-                  Notify me <span aria-hidden="true" className="ml-1">→</span>
-                </Link>
-              )}
-            </Card>
+            </section>
           ))}
         </div>
+        <p className="mt-8 border-t border-line pt-5 text-sm text-secondary">
+          {connectorAvailabilityNote}
+        </p>
       </Section>
       <Section variant="grey">
         <SectionHeading title="How the connection works" />
@@ -108,7 +105,7 @@ export default function IntegrationsPage() {
           <div>
             <h2 className="text-xl font-semibold text-ink">Don&apos;t see your system?</h2>
             <p className="mt-2 text-sm text-secondary">
-              Tell us what you use and we&apos;ll discuss the best way to connect it.
+              Tell us what you use and we&apos;ll discuss a suitable connection.
             </p>
           </div>
           <Button className="w-full sm:w-auto" to="/demo">

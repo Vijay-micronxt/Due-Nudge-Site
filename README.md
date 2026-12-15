@@ -26,17 +26,11 @@ console and displays its success state. CRM integration remains a TODO.
 ## Remaining TODOs and placeholders
 
 - Connect the demo form to the CRM by configuring `VITE_DEMO_FORM_ENDPOINT`.
-- Replace `[Price]`, `[Plan details to be added]` and `[Plan details]` with
-  approved pricing and plan information.
-- Replace `[Customer quote to be added]`, `[Name, Company]` and the `[x]` result
-  metrics with verified customer proof and results.
-- Replace mock-up placeholders such as `[Customer name]`, `[Amount]`,
-  `[Invoice number]`, `[Balance]`, `[Due date]`, `[Date]`,
-  `[invoice count]` and `[Group]` with approved product data. Dashboard figures
-  marked “Sample data” are illustrative.
-- Add approved content for the About, Contact, Privacy and Terms pages; each
-  currently has a visible TODO placeholder.
-- Tally, Busy, Zoho Books, Odoo and custom ERP connections are marked
-  “Coming soon”. Customer-language reminders are also marked “Coming soon”.
-- Add real customer logos only after approval; the placeholder row is currently
-  commented out.
+- Confirm each connector's availability for the customer's system, edition and
+  region during a demo.
+- Replace sample product mock-up data only with approved, verified product data.
+- Add approved About, Contact, Privacy and Terms page content before launch.
+- Add testimonial quotes, names, titles, companies and permission, plus approved
+  customer logos and verified results, before enabling social proof.
+- Customer-language reminders need confirmed product scope before they are
+  described as available.

@@ -11,7 +11,9 @@ import {
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { FeatureMockup } from "../components/FeatureTabs";
-import { Card, Section, StatusBadge } from "../components/ui";
+import { ReportsDashboard } from "../components/HomeEndSections";
+import { Card, SampleDataLabel, Section } from "../components/ui";
+import { integrationGroups } from "../config/site";
 
 const featureGroups = [
   {
@@ -102,9 +104,9 @@ const featureGroups = [
     icon: PlugZap,
     mockup: "integrations",
     bullets: [
-      "ERPNext is available today.",
-      "Tally, Busy, Zoho Books and Odoo are coming soon.",
-      "Custom or in-house ERP connections are planned.",
+      "Enterprise ERP: Microsoft Dynamics 365, Oracle NetSuite, Sage, SAP Business One and Odoo.",
+      "Accounting systems: Zoho Books, Tally, Busy and ERPNext.",
+      "Custom or in-house ERP connections via API or scheduled export.",
       "Reads customers, invoices and payments from your system.",
     ],
   },
@@ -116,39 +118,25 @@ function FeatureDetailsMockup({ kind }: { kind: string }) {
   }
 
   if (kind === "reports") {
-    return (
-      <Card aria-label="Reports mock-up" className="bg-white">
-        <div className="mb-4 flex items-center justify-between gap-3">
-          <h3 className="text-sm font-semibold text-ink">Collections report</h3>
-          <span className="rounded bg-blue-50 px-2 py-1 text-xs font-semibold text-brand">
-            Sample data
-          </span>
-        </div>
-        <div className="grid grid-cols-2 gap-3">
-          {["Total due", "Collected", "Promised", "At risk"].map((item) => (
-            <div className="rounded border border-line p-3" key={item}>
-              <p className="text-xs text-secondary">{item}</p>
-              <p className="mt-2 text-sm font-semibold text-ink">₹[Amount]</p>
-            </div>
-          ))}
-        </div>
-      </Card>
-    );
+    return <ReportsDashboard />;
   }
 
   return (
     <Card aria-label="Integrations mock-up" className="bg-white">
-      <div className="flex items-center justify-between border-b border-line pb-3">
-        <span className="font-semibold text-ink">ERPNext</span>
-        <StatusBadge status="Available" />
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h3 className="font-semibold text-ink">ERP connections</h3>
+        <SampleDataLabel />
       </div>
-      <div className="mt-3 flex items-center justify-between gap-3">
-        <span className="font-medium text-ink">Tally</span>
-        <StatusBadge status="Coming soon" />
-      </div>
-      <div className="mt-3 flex items-center justify-between gap-3">
-        <span className="font-medium text-ink">Odoo</span>
-        <StatusBadge status="Coming soon" />
+      <div className="space-y-4">
+        {integrationGroups.map(({ title, systems }) => (
+          <div key={title}>
+            <p className="mb-1 text-xs font-semibold text-ink">{title}</p>
+            <p className="text-xs leading-relaxed text-secondary">
+              {systems.map(({ name }) => name).join(" · ")}
+              {title === "Custom / in-house ERP" && " · API or scheduled export"}
+            </p>
+          </div>
+        ))}
       </div>
     </Card>
   );
@@ -221,7 +209,9 @@ export default function FeaturesPage() {
       <Section variant="grey">
         <Card className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
           <div>
-            <StatusBadge status="Coming soon" />
+            <span className="inline-flex rounded bg-blue-50 px-3 py-1 text-xs font-semibold text-brand">
+              Language support
+            </span>
             <h2 className="mt-4 text-xl font-semibold text-ink">
               Reminders in your customers&apos; language
             </h2>

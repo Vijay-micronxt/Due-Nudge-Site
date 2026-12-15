@@ -1,16 +1,9 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Button, Card, Section } from "../components/ui";
+import { demoSystemOptions } from "../config/site";
 
-const accountingSystems = [
-  "ERPNext",
-  "Tally",
-  "Busy",
-  "Zoho Books",
-  "Odoo",
-  "Custom / in-house",
-  "Other",
-];
+const accountingSystems = [...demoSystemOptions];
 
 const countries = [
   "India",
@@ -28,6 +21,15 @@ const invoiceRanges = [
   "100–500",
   "501–2,000",
   "More than 2,000",
+];
+
+const annualRevenueRanges = ["Under $5M", "$5–50M", "$50–250M", "$250M+"];
+
+const billedCustomerRanges = [
+  "Fewer than 1,000",
+  "1,000–10,000",
+  "10,001–50,000",
+  "More than 50,000",
 ];
 
 function normalizeSystem(value: string | null) {
@@ -80,7 +82,9 @@ export default function DemoPage() {
       ["company", "Company"],
       ["phone", "Phone"],
       ["country", "Country"],
-      ["system", "Accounting system / ERP"],
+      ["system", "ERP / accounting system"],
+      ["annualRevenue", "Annual revenue"],
+      ["customerCount", "Number of customers billed"],
       ["invoiceRange", "Invoices per month"],
     ]) {
       if (!value(name)) nextErrors[name] = `${label} is required.`;
@@ -145,7 +149,7 @@ export default function DemoPage() {
           See how Due Nudge fits your collections workflow
         </h1>
         <p className="mt-4 max-w-2xl text-secondary">
-          Tell us a little about your team and accounting system. We’ll be in touch
+          Tell us a little about your team and ERP or accounting system. We’ll be in touch
           to arrange a walkthrough.
         </p>
       </Section>
@@ -202,7 +206,7 @@ export default function DemoPage() {
                 />
                 <SelectField
                   error={errors.system}
-                  label="Accounting system / ERP"
+                  label="ERP / accounting system"
                   name="system"
                   onChange={(event) => {
                     setSystem(event.currentTarget.value);
@@ -220,6 +224,22 @@ export default function DemoPage() {
                     onChange={clearFieldError}
                   />
                 )}
+                <SelectField
+                  error={errors.annualRevenue}
+                  label="Annual revenue"
+                  name="annualRevenue"
+                  onChange={clearFieldError}
+                  options={annualRevenueRanges}
+                  placeholder="Choose a range"
+                />
+                <SelectField
+                  error={errors.customerCount}
+                  label="Number of customers billed"
+                  name="customerCount"
+                  onChange={clearFieldError}
+                  options={billedCustomerRanges}
+                  placeholder="Choose a range"
+                />
                 <SelectField
                   error={errors.invoiceRange}
                   label="Invoices per month"
@@ -336,7 +356,7 @@ function SelectField({
   label: string;
   name: string;
   onChange: (event: ChangeEvent<HTMLSelectElement>) => void;
-  options: string[];
+  options: readonly string[];
   placeholder: string;
   value?: string;
 }) {

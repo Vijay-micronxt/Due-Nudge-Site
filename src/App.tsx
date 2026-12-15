@@ -11,18 +11,18 @@ const PricingPage = lazy(() => import("./pages/PricingPage"));
 const DemoPage = lazy(() => import("./pages/DemoPage"));
 
 const pages = [
-  { path: "/", title: "Home", description: "Accounts receivable reminders with less chasing." },
+  { path: "/", title: "Home", description: "ERP-connected accounts receivable reminders with less chasing." },
   { path: "/features", title: "Features", description: "Explore Due Nudge collections features, from invoice reminders to reporting." },
-  { path: "/integrations", title: "Integrations", description: "See how Due Nudge connects with accounting systems and ERPs." },
+  { path: "/integrations", title: "Integrations", description: "Explore Due Nudge connections for enterprise ERPs, accounting systems and in-house platforms." },
   { path: "/how-it-works", title: "How it works", description: "How Due Nudge connects invoices, reminders, approvals and payment updates." },
   { path: "/whatsapp", title: "WhatsApp", description: "WhatsApp payment reminders with customer consent and team controls." },
   { path: "/security", title: "Security", description: "How Due Nudge keeps accounting data and reminder workflows controlled." },
   { path: "/pricing", title: "Pricing", description: "Discuss Due Nudge plans and pricing with the team." },
   { path: "/demo", title: "Book a demo", description: "Request a Due Nudge demo for your collections workflow." },
-  { path: "/about", title: "About", description: "About Due Nudge. Page content is a placeholder." },
-  { path: "/contact", title: "Contact", description: "Contact Due Nudge. Page content is a placeholder." },
-  { path: "/privacy", title: "Privacy", description: "Due Nudge privacy information. Page content is a placeholder." },
-  { path: "/terms", title: "Terms", description: "Due Nudge terms. Page content is a placeholder." },
+  { path: "/about", title: "About", description: "Learn about Due Nudge and its accounts receivable collections platform." },
+  { path: "/contact", title: "Contact", description: "Contact the Due Nudge team." },
+  { path: "/privacy", title: "Privacy", description: "Due Nudge privacy information." },
+  { path: "/terms", title: "Terms", description: "Due Nudge terms of service." },
 ];
 
 function PlaceholderPage({ title }: { title: string }) {
@@ -32,7 +32,9 @@ function PlaceholderPage({ title }: { title: string }) {
         <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
           {title}
         </h1>
-        <p className="mt-4 text-secondary">[TODO: {title} page content to be added.]</p>
+        <p className="mt-4 text-secondary">
+          Details for this page will be published before launch.
+        </p>
       </div>
     </div>
   );

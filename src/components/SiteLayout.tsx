@@ -2,6 +2,7 @@ import { useState } from "react";
 import { BellRing, Check, ChevronDown, Menu, X } from "lucide-react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { Button } from "./ui";
+import { integrationGroups } from "../config/site";
 
 const navigation = [
   { label: "Integrations", to: "/integrations" },
@@ -32,7 +33,7 @@ const footerGroups = [
   },
   {
     title: "Integrations",
-    links: [{ label: "Integrations", to: "/integrations" }],
+    links: [],
   },
   {
     title: "Company",
@@ -218,24 +219,54 @@ function Footer() {
           {footerGroups.map((group) => (
             <section aria-label={group.title} key={group.title}>
               <h2 className="mb-4 text-sm font-semibold text-ink">{group.title}</h2>
-              <ul className="space-y-3">
-                {group.links.map((item) => (
-                  <li key={item.to}>
-                    <Link
-                      className="inline-flex min-h-11 items-center text-sm text-secondary hover:text-brand"
-                      to={item.to}
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              {group.title === "Integrations" ? (
+                <div className="space-y-4">
+                  {integrationGroups.map(({ title, systems }) => (
+                    <div key={title}>
+                      <h3 className="mb-1 text-xs font-semibold text-ink">{title}</h3>
+                      <ul className="space-y-1">
+                        {systems.map(({ name }) => (
+                          <li className="text-xs leading-relaxed text-secondary" key={name}>
+                            {name}
+                          </li>
+                        ))}
+                      </ul>
+                      {title === "Custom / in-house ERP" && (
+                        <p className="mt-1 text-xs text-secondary">
+                          Via API or scheduled export.
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                  <Link
+                    className="inline-flex min-h-11 items-center text-sm font-semibold text-brand hover:text-brand-hover"
+                    to="/integrations"
+                  >
+                    See integration options
+                  </Link>
+                </div>
+              ) : (
+                <ul className="space-y-3">
+                  {group.links.map((item) => (
+                    <li key={item.to}>
+                      <Link
+                        className="inline-flex min-h-11 items-center text-sm text-secondary hover:text-brand"
+                        to={item.to}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </section>
           ))}
         </div>
         <div className="flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <Wordmark />
-          <p className="text-sm text-secondary">Works with your accounting system</p>
+          <p className="text-sm text-secondary">
+            Connects with your ERP or accounting system
+          </p>
           <p className="text-sm text-secondary">© Due Nudge</p>
         </div>
       </div>

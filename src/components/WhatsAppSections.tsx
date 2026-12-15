@@ -9,7 +9,13 @@ import {
   X,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Card, IconBadge, Section, SectionHeading } from "./ui";
+import {
+  Card,
+  IconBadge,
+  SampleDataLabel,
+  Section,
+  SectionHeading,
+} from "./ui";
 
 const spotlightPoints = [
   "Meta-approved templates.",
@@ -67,12 +73,13 @@ function ReminderPhone() {
           Due Nudge
         </div>
         <div className="rounded border border-line bg-white p-3">
-          <span className="mb-2 inline-flex rounded bg-blue-50 px-2 py-1 text-[10px] font-semibold text-brand">
-            Sample data
-          </span>
+          <div className="mb-2">
+            <SampleDataLabel />
+          </div>
           <p className="text-xs leading-relaxed text-ink">
-            Dear [Customer name], this is a friendly reminder that [invoice count]
-            invoice(s) amounting to ₹[Amount] fall due on [Due date].
+            Dear Al Noor Building Supplies, a friendly reminder that 2 invoices
+            totalling AED 64,750.00 fall due today (INV-2026-1184, INV-2026-1191).
+            If payment is already arranged, please ignore this message.
           </p>
           <div className="mt-2 flex items-center justify-end gap-1 text-[10px] text-secondary">
             10:30 AM

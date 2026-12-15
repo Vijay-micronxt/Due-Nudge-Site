@@ -5,20 +5,26 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Card, Section, SectionHeading } from "./ui";
+import {
+  Card,
+  SampleDataLabel,
+  Section,
+  SectionHeading,
+} from "./ui";
+import { SHOW_SOCIAL_PROOF } from "../config/site";
 
 const reportStats = [
-  { label: "Total due", value: "₹4,56,000" },
-  { label: "Collected this month", value: "₹1,24,000" },
-  { label: "Promised", value: "₹86,000" },
-  { label: "At risk", value: "₹62,000" },
+  { label: "Total due", value: "$2,480,600" },
+  { label: "Collected this month", value: "$1,126,300" },
+  { label: "Promised", value: "$214,900" },
+  { label: "At risk", value: "$96,450" },
 ];
 
 const agingBuckets = [
-  { label: "0–30", height: "h-12" },
-  { label: "31–60", height: "h-20" },
-  { label: "61–90", height: "h-14" },
-  { label: "90+", height: "h-24" },
+  { label: "0–30", amount: "$1.21M", height: "h-24" },
+  { label: "31–60", amount: "$640K", height: "h-16" },
+  { label: "61–90", amount: "$390K", height: "h-12" },
+  { label: "90+", amount: "$240K", height: "h-8" },
 ];
 
 const reportBenefits = [
@@ -29,14 +35,14 @@ const reportBenefits = [
 
 const questions = [
   {
-    question: "Which accounting systems does it work with?",
+    question: "Which systems does it work with?",
     answer:
-      "ERPNext is available today. Tally, Busy, Zoho Books, Odoo and custom ERPs are coming soon; tell us yours when you book a demo.",
+      "Due Nudge connects with leading ERPs and accounting systems — including Microsoft Dynamics 365, NetSuite, Sage, SAP Business One, Odoo, Zoho Books, Tally and ERPNext — and with in-house ERPs through an API or scheduled export. Tell us your system and edition when you book a demo.",
   },
   {
     question: "We use our own in-house ERP. Can you connect?",
     answer:
-      "That's planned, through an API or a scheduled export of customers, invoices and payments.",
+      "Due Nudge can connect to in-house ERPs through an API or scheduled export of customers, invoices and payments.",
   },
   {
     question: "Do I have to approve every message?",
@@ -61,72 +67,108 @@ const questions = [
   },
 ];
 
+export function ReportsDashboard() {
+  return (
+    <div
+      aria-label="Sample collections report dashboard"
+      className="rounded border border-line bg-white p-4 sm:p-6"
+      role="group"
+    >
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h3 className="font-semibold text-ink">Collections overview</h3>
+        <div
+          aria-label="Sample currency switcher, USD selected"
+          className="inline-flex items-center gap-1 rounded border border-line bg-grey p-1 text-xs font-semibold"
+          role="group"
+        >
+          {["USD", "EUR", "INR"].map((currency) => (
+            <span
+              aria-current={currency === "USD" ? "true" : undefined}
+              className={`rounded px-2 py-1 ${
+                currency === "USD" ? "bg-white text-brand shadow-subtle" : "text-secondary"
+              }`}
+              key={currency}
+            >
+              {currency}
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="mb-4">
+        <SampleDataLabel />
+      </div>
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        {reportStats.map(({ label, value }) => (
+          <div className="rounded border border-line p-3" key={label}>
+            <p className="text-xs text-secondary">{label}</p>
+            <p className="mt-1 text-sm font-semibold text-ink">{value}</p>
+          </div>
+        ))}
+      </div>
+      <div className="mt-5 grid gap-5 sm:grid-cols-2">
+        <div className="rounded border border-line p-4">
+          <p className="mb-4 text-xs font-semibold text-ink">Invoice aging</p>
+          <div className="flex h-40 items-end justify-around gap-2">
+            {agingBuckets.map(({ label, amount, height }) => (
+              <div
+                className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1"
+                key={label}
+              >
+                <span className="whitespace-nowrap text-[10px] font-medium text-secondary">
+                  {amount}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={`w-full max-w-10 rounded-t bg-brand ${height}`}
+                />
+                <span className="text-[10px] text-secondary">{label}</span>
+              </div>
+            ))}
+          </div>
+          <p className="mt-2 text-center text-[10px] text-secondary">Days overdue</p>
+        </div>
+        <div className="rounded border border-line p-4">
+          <p className="mb-3 text-xs font-semibold text-ink">DSO trend</p>
+          <svg
+            aria-label="Sample DSO trend: 58, 49 and 43 days over three quarters"
+            className="h-24 w-full"
+            preserveAspectRatio="none"
+            role="img"
+            viewBox="0 0 240 90"
+          >
+            <path d="M4 75H236" fill="none" stroke="#E4E7EC" strokeWidth="1" />
+            <path
+              d="M10 15 C45 18, 60 28, 120 40 S185 55, 230 68"
+              fill="none"
+              stroke="#0B5FD9"
+              strokeLinecap="round"
+              strokeWidth="3"
+            />
+            <circle cx="10" cy="15" r="4" fill="#0B5FD9" />
+            <circle cx="120" cy="40" r="4" fill="#0B5FD9" />
+            <circle cx="230" cy="68" r="4" fill="#0B5FD9" />
+          </svg>
+          <div className="mt-2 grid grid-cols-3 text-center text-[10px] text-secondary">
+            <span>Q1 · 58 days</span>
+            <span>Q2 · 49 days</span>
+            <span>Q3 · 43 days</span>
+          </div>
+          <p className="sr-only">58 → 49 → 43 days over three quarters.</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function ReportsPreview() {
   return (
     <Section variant="grey">
       <SectionHeading
         eyebrow="Reports"
         title="See what is due and what is moving"
-        subtitle="Sample data"
       />
       <div className="grid items-center gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
-        <div
-          aria-label="Sample collections report dashboard"
-          className="rounded border border-line bg-white p-4 sm:p-6"
-          role="group"
-        >
-          <div className="mb-4 flex items-center justify-between gap-3">
-            <h3 className="font-semibold text-ink">Collections overview</h3>
-            <span className="rounded bg-blue-50 px-2.5 py-1 text-xs font-semibold text-brand">
-              Sample data
-            </span>
-          </div>
-          <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
-            {reportStats.map(({ label, value }) => (
-              <div className="rounded border border-line p-3" key={label}>
-                <p className="text-xs text-secondary">{label}</p>
-                <p className="mt-1 text-sm font-semibold text-ink">{value}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-5 grid gap-5 sm:grid-cols-2">
-            <div className="rounded border border-line p-4">
-              <p className="mb-4 text-xs font-semibold text-ink">Invoice aging</p>
-              <div className="flex h-28 items-end justify-around gap-3">
-                {agingBuckets.map(({ label, height }, index) => (
-                  <div className="flex h-full flex-1 flex-col items-center justify-end gap-2" key={label}>
-                    <span
-                      aria-hidden="true"
-                      className={`w-full max-w-10 rounded-t bg-brand ${
-                        index === 1 ? "opacity-60" : index === 2 ? "opacity-75" : ""
-                      } ${height}`}
-                    />
-                    <span className="text-[10px] text-secondary">{label} days</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="rounded border border-line p-4">
-              <p className="mb-3 text-xs font-semibold text-ink">DSO trend</p>
-              <svg
-                aria-label="Sample DSO trend"
-                className="h-28 w-full"
-                preserveAspectRatio="none"
-                role="img"
-                viewBox="0 0 240 90"
-              >
-                <path d="M4 75H236" fill="none" stroke="#E4E7EC" strokeWidth="1" />
-                <path
-                  d="M5 64 C34 58, 42 39, 72 46 S115 61, 143 37 S190 26, 235 12"
-                  fill="none"
-                  stroke="#0B5FD9"
-                  strokeLinecap="round"
-                  strokeWidth="3"
-                />
-              </svg>
-            </div>
-          </div>
-        </div>
+        <ReportsDashboard />
         <ul className="space-y-4">
           {reportBenefits.map((benefit) => (
             <li className="flex items-start gap-3 text-sm text-secondary" key={benefit}>
@@ -139,42 +181,85 @@ export function ReportsPreview() {
     </Section>
   );
 }
+
+type Testimonial = {
+  quote: string;
+  name: string;
+  title: string;
+  company: string;
+  permission: string;
+};
+
+type ResultMetric = { label: string; value: string; source: string };
+
+// TODO: add a real quote, name, title, company, and permission before enabling social proof.
+const testimonials: Testimonial[] = [];
+// TODO: add customer names only after receiving permission to display them.
+const customerLogos: string[] = [];
+// TODO: add verified result figures with their source and permission.
+const resultMetrics: ResultMetric[] = [];
+
+function TestimonialsSection() {
+  return (
+    <Section>
+      <SectionHeading eyebrow="Customer stories" title="What teams say" />
+      <div className="grid gap-4 md:grid-cols-2">
+        {testimonials.map(({ quote, name, title, company }) => (
+          <Card className="h-full" key={`${name}-${company}`}>
+            <p className="text-lg font-medium text-ink">{quote}</p>
+            <p className="mt-6 text-sm text-secondary">
+              {name}, {title}, {company}
+            </p>
+          </Card>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function CustomerLogosSection() {
+  return (
+    <Section className="pt-0">
+      <SectionHeading title="Teams using Due Nudge" />
+      <ul className="flex flex-wrap gap-3">
+        {customerLogos.map((name) => (
+          <li className="rounded border border-line bg-white px-4 py-3" key={name}>
+            {name}
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+function ResultsSection() {
+  return (
+    <Section className="pt-0">
+      <SectionHeading
+        eyebrow="Results"
+        title="Measured with verified customer data"
+      />
+      <div className="grid gap-4 sm:grid-cols-3">
+        {resultMetrics.map(({ label, value, source }) => (
+          <Card className="h-full" key={label}>
+            <p className="text-sm text-secondary">{label}</p>
+            <p className="mt-2 text-2xl font-semibold text-ink">{value}</p>
+            <p className="mt-2 text-xs text-secondary">{source}</p>
+          </Card>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
 export function TestimonialsAndResults() {
+  if (!SHOW_SOCIAL_PROOF) return null;
+
   return (
     <>
-      <Section>
-        <SectionHeading eyebrow="Customer stories" title="What teams say" />
-        <div className="grid gap-4 md:grid-cols-2">
-          {[1, 2].map((item) => (
-            <Card className="h-full" key={item}>
-              <p className="text-lg font-medium text-ink">
-                [Customer quote to be added]
-              </p>
-              <p className="mt-6 text-sm text-secondary">[Name, Company]</p>
-            </Card>
-          ))}
-        </div>
-      </Section>
-      <Section className="pt-0">
-        <SectionHeading
-          eyebrow="Results"
-          title="Measured when real customer data is available"
-        />
-        <div className="grid gap-4 sm:grid-cols-3">
-          {[
-            "[x]% faster payment",
-            "[x] hours saved a week",
-            "[x] reminders sent",
-          ].map((result) => (
-            <Card className="h-full" key={result}>
-              <span className="mb-3 inline-flex rounded bg-amber-50 px-2 py-1 text-xs font-semibold text-amber-800">
-                TODO
-              </span>
-              <p className="text-lg font-semibold text-ink">{result}</p>
-            </Card>
-          ))}
-        </div>
-      </Section>
+      <TestimonialsSection />
+      <CustomerLogosSection />
+      <ResultsSection />
     </>
   );
 }
