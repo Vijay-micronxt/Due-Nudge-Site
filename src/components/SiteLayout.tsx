@@ -1,14 +1,23 @@
 import { useState } from "react";
-import { BellRing, Check, Menu, X } from "lucide-react";
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { BellRing, Check, ChevronDown, Menu, X } from "lucide-react";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { Button } from "./ui";
 
 const navigation = [
-  { label: "Features", to: "/features" },
   { label: "Integrations", to: "/integrations" },
   { label: "How it works", to: "/how-it-works" },
   { label: "Pricing", to: "/pricing" },
   { label: "Security", to: "/security" },
+];
+
+const featureSections = [
+  { label: "Automated reminders", id: "automated-reminders" },
+  { label: "WhatsApp & email", id: "whatsapp-email" },
+  { label: "Payment links", id: "payment-links" },
+  { label: "Replies & promises", id: "replies-promises" },
+  { label: "Approvals & control", id: "approvals-control" },
+  { label: "Reports", id: "reports" },
+  { label: "Integrations", id: "integrations" },
 ];
 
 const footerGroups = [
@@ -45,7 +54,7 @@ function Wordmark() {
   return (
     <Link
       aria-label="Due Nudge home"
-      className="inline-flex items-center gap-2 text-lg font-semibold tracking-tight text-ink"
+      className="inline-flex min-h-11 items-center gap-2 text-lg font-semibold tracking-tight text-ink"
       to="/"
     >
       <span className="relative inline-flex size-8 items-center justify-center rounded bg-blue-50 text-brand">
@@ -61,6 +70,67 @@ function Wordmark() {
   );
 }
 
+function FeaturesDropdown({
+  compact = false,
+  onNavigate,
+}: {
+  compact?: boolean;
+  onNavigate?: () => void;
+}) {
+  const { pathname } = useLocation();
+
+  function closeMenu(event: React.MouseEvent<HTMLAnchorElement>) {
+    event.currentTarget.closest("details")?.removeAttribute("open");
+    onNavigate?.();
+  }
+
+  return (
+    <details className={`group ${compact ? "" : "relative"}`}>
+      <summary
+        className={`flex min-h-11 cursor-pointer list-none items-center gap-2 rounded text-sm font-medium hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden ${
+          compact
+            ? `px-3 py-3 ${pathname === "/features" ? "text-brand" : "text-ink"}`
+            : `px-2 ${pathname === "/features" ? "text-brand" : "text-secondary"}`
+        }`}
+      >
+        Features
+        <ChevronDown
+          aria-hidden="true"
+          className="size-4 transition-transform group-open:rotate-180"
+        />
+      </summary>
+      <ul
+        className={`z-30 rounded border border-line bg-white p-2 shadow-subtle ${
+          compact
+            ? "ml-3 mt-1 space-y-1"
+            : "absolute left-0 top-full mt-1 min-w-64 space-y-1"
+        }`}
+      >
+        <li>
+          <Link
+            className="flex min-h-11 items-center rounded px-3 text-sm text-secondary hover:bg-grey hover:text-brand"
+            onClick={closeMenu}
+            to="/features"
+          >
+            All features
+          </Link>
+        </li>
+        {featureSections.map(({ label, id }) => (
+          <li key={id}>
+            <Link
+              className="flex min-h-11 items-center rounded px-3 text-sm text-secondary hover:bg-grey hover:text-brand"
+              onClick={closeMenu}
+              to={`/features#${id}`}
+            >
+              {label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -70,11 +140,12 @@ function Header() {
     <header className="sticky top-0 z-20 border-b border-line bg-white">
       <div className="mx-auto flex min-h-16 max-w-content items-center justify-between gap-5 px-5 sm:px-8">
         <Wordmark />
-        <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-4 lg:flex">
+          <FeaturesDropdown />
           {navigation.map((item) => (
             <NavLink
               className={({ isActive }) =>
-                `text-sm transition-colors hover:text-brand ${isActive ? "font-semibold text-brand" : "text-secondary"}`
+                `inline-flex min-h-11 items-center px-2 text-sm transition-colors hover:text-brand ${isActive ? "font-semibold text-brand" : "text-secondary"}`
               }
               key={item.to}
               to={item.to}
@@ -85,7 +156,7 @@ function Header() {
         </nav>
         <div className="hidden items-center gap-5 lg:flex">
           <a
-            className="text-sm font-medium text-secondary hover:text-brand"
+            className="inline-flex min-h-11 items-center text-sm font-medium text-secondary hover:text-brand"
             href="https://main.d1akbqgee68xji.amplifyapp.com"
           >
             Sign in
@@ -110,10 +181,11 @@ function Header() {
           id="mobile-navigation"
         >
           <div className="mx-auto flex max-w-content flex-col gap-1">
+            <FeaturesDropdown compact onNavigate={closeMenu} />
             {navigation.map((item) => (
               <NavLink
                 className={({ isActive }) =>
-                  `rounded px-3 py-3 text-sm font-medium hover:bg-grey ${isActive ? "text-brand" : "text-ink"}`
+                  `flex min-h-11 items-center rounded px-3 text-sm font-medium hover:bg-grey ${isActive ? "text-brand" : "text-ink"}`
                 }
                 key={item.to}
                 onClick={closeMenu}
@@ -123,7 +195,7 @@ function Header() {
               </NavLink>
             ))}
             <a
-              className="rounded px-3 py-3 text-sm font-medium text-secondary hover:bg-grey"
+              className="flex min-h-11 items-center rounded px-3 text-sm font-medium text-secondary hover:bg-grey"
               href="https://main.d1akbqgee68xji.amplifyapp.com"
             >
               Sign in
@@ -150,7 +222,7 @@ function Footer() {
                 {group.links.map((item) => (
                   <li key={item.to}>
                     <Link
-                      className="text-sm text-secondary hover:text-brand"
+                      className="inline-flex min-h-11 items-center text-sm text-secondary hover:text-brand"
                       to={item.to}
                     >
                       {item.label}

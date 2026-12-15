@@ -1,6 +1,67 @@
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Mail, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button, Card, Section, SectionHeading, StatusBadge } from "../components/ui";
+import {
+  HomeProcessSteps,
+  WhyTeamsSwitch,
+} from "../components/HowItWorksSections";
+import {
+  ClosingCTA,
+  HomeFAQ,
+  ReportsPreview,
+  TestimonialsAndResults,
+} from "../components/HomeEndSections";
+import {
+  AutomationSafety,
+  WhatsAppSpotlight,
+} from "../components/WhatsAppSections";
+
+const FeatureTabs = lazy(() => import("../components/FeatureTabs"));
+
+function LazyFeatureTabs() {
+  const [shouldLoad, setShouldLoad] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    if (!("IntersectionObserver" in window)) {
+      setShouldLoad(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "400px" },
+    );
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="min-h-[64rem] lg:min-h-[52rem]" ref={containerRef}>
+      {shouldLoad && (
+        <Suspense
+          fallback={
+            <div
+              aria-label="Loading features"
+              className="min-h-[64rem] lg:min-h-[52rem]"
+              role="status"
+            />
+          }
+        >
+          <FeatureTabs />
+        </Suspense>
+      )}
+    </div>
+  );
+}
 
 const reminders = [
   { stage: "Due today", channel: "WhatsApp" },
@@ -156,6 +217,15 @@ export default function HomePage() {
     <>
       <Hero />
       <IntegrationStrip />
+      <WhyTeamsSwitch />
+      <HomeProcessSteps />
+      <LazyFeatureTabs />
+      <WhatsAppSpotlight />
+      <AutomationSafety />
+      <ReportsPreview />
+      <TestimonialsAndResults />
+      <HomeFAQ />
+      <ClosingCTA />
     </>
   );
 }

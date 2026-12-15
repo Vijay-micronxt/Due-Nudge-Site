@@ -1,39 +1,68 @@
+import { lazy, Suspense, useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { useEffect } from "react";
 import SiteLayout from "./components/SiteLayout";
-import HomePage from "./pages/HomePage";
+const HomePage = lazy(() => import("./pages/HomePage"));
+const FeaturesPage = lazy(() => import("./pages/FeaturesPage"));
+const IntegrationsPage = lazy(() => import("./pages/IntegrationsPage"));
+const HowItWorksPage = lazy(() => import("./pages/HowItWorksPage"));
+const WhatsAppPage = lazy(() => import("./pages/WhatsAppPage"));
+const SecurityPage = lazy(() => import("./pages/SecurityPage"));
+const PricingPage = lazy(() => import("./pages/PricingPage"));
+const DemoPage = lazy(() => import("./pages/DemoPage"));
 
 const pages = [
-  { path: "/", title: "Home" },
-  { path: "/features", title: "Features" },
-  { path: "/integrations", title: "Integrations" },
-  { path: "/how-it-works", title: "How it works" },
-  { path: "/whatsapp", title: "WhatsApp" },
-  { path: "/security", title: "Security" },
-  { path: "/pricing", title: "Pricing" },
-  { path: "/demo", title: "Book a demo" },
-  { path: "/about", title: "About" },
-  { path: "/contact", title: "Contact" },
-  { path: "/privacy", title: "Privacy" },
-  { path: "/terms", title: "Terms" },
+  { path: "/", title: "Home", description: "Accounts receivable reminders with less chasing." },
+  { path: "/features", title: "Features", description: "Explore Due Nudge collections features, from invoice reminders to reporting." },
+  { path: "/integrations", title: "Integrations", description: "See how Due Nudge connects with accounting systems and ERPs." },
+  { path: "/how-it-works", title: "How it works", description: "How Due Nudge connects invoices, reminders, approvals and payment updates." },
+  { path: "/whatsapp", title: "WhatsApp", description: "WhatsApp payment reminders with customer consent and team controls." },
+  { path: "/security", title: "Security", description: "How Due Nudge keeps accounting data and reminder workflows controlled." },
+  { path: "/pricing", title: "Pricing", description: "Discuss Due Nudge plans and pricing with the team." },
+  { path: "/demo", title: "Book a demo", description: "Request a Due Nudge demo for your collections workflow." },
+  { path: "/about", title: "About", description: "About Due Nudge. Page content is a placeholder." },
+  { path: "/contact", title: "Contact", description: "Contact Due Nudge. Page content is a placeholder." },
+  { path: "/privacy", title: "Privacy", description: "Due Nudge privacy information. Page content is a placeholder." },
+  { path: "/terms", title: "Terms", description: "Due Nudge terms. Page content is a placeholder." },
 ];
 
 function PlaceholderPage({ title }: { title: string }) {
   return (
     <div className="mx-auto flex min-h-[32rem] max-w-content items-start px-5 py-20 sm:px-8 sm:py-28">
-      <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-        {title}
-      </h1>
+      <div>
+        <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          {title}
+        </h1>
+        <p className="mt-4 text-secondary">[TODO: {title} page content to be added.]</p>
+      </div>
     </div>
   );
 }
 
-function RouteTitle() {
+function RouteMetadata() {
   const { pathname } = useLocation();
 
   useEffect(() => {
     const page = pages.find((candidate) => candidate.path === pathname);
     document.title = page ? `${page.title} | Due Nudge` : "Due Nudge";
+    const description = page?.description ?? "Due Nudge accounts receivable reminders.";
+
+    function setMeta(attribute: "name" | "property", key: string, content: string) {
+      let tag = document.head.querySelector<HTMLMetaElement>(
+        `meta[${attribute}="${key}"]`,
+      );
+      if (!tag) {
+        tag = document.createElement("meta");
+        tag.setAttribute(attribute, key);
+        document.head.append(tag);
+      }
+      tag.content = content;
+    }
+
+    setMeta("name", "description", description);
+    setMeta("property", "og:title", document.title);
+    setMeta("property", "og:description", description);
+    setMeta("property", "og:type", "website");
+    setMeta("property", "og:url", `${window.location.origin}${pathname}`);
   }, [pathname]);
 
   return null;
@@ -42,18 +71,53 @@ function RouteTitle() {
 export default function App() {
   return (
     <>
-      <RouteTitle />
-      <Routes>
-        <Route element={<SiteLayout />}>
-          <Route element={<HomePage />} path="/" />
-          {pages
-            .filter(({ path }) => path !== "/")
-            .map(({ path, title }) => (
-            <Route element={<PlaceholderPage title={title} />} key={path} path={path} />
-            ))}
-          <Route element={<Navigate replace to="/" />} path="*" />
-        </Route>
-      </Routes>
+      <RouteMetadata />
+      <Suspense
+        fallback={
+          <div
+            aria-label="Loading page"
+            className="min-h-screen px-5 py-20 text-center text-secondary"
+            role="status"
+          >
+            Loading…
+          </div>
+        }
+      >
+        <Routes>
+          <Route element={<SiteLayout />}>
+            <Route element={<HomePage />} path="/" />
+            <Route element={<FeaturesPage />} path="/features" />
+            <Route element={<IntegrationsPage />} path="/integrations" />
+            <Route element={<HowItWorksPage />} path="/how-it-works" />
+            <Route element={<WhatsAppPage />} path="/whatsapp" />
+            <Route element={<SecurityPage />} path="/security" />
+            <Route element={<PricingPage />} path="/pricing" />
+            <Route element={<DemoPage />} path="/demo" />
+            {pages
+              .filter(
+                ({ path }) =>
+                  ![
+                    "/",
+                    "/features",
+                    "/integrations",
+                    "/how-it-works",
+                    "/whatsapp",
+                    "/security",
+                    "/pricing",
+                    "/demo",
+                  ].includes(path),
+              )
+              .map(({ path, title }) => (
+                <Route
+                  element={<PlaceholderPage title={title} />}
+                  key={path}
+                  path={path}
+                />
+              ))}
+            <Route element={<Navigate replace to="/" />} path="*" />
+          </Route>
+        </Routes>
+      </Suspense>
     </>
   );
 }
