@@ -156,12 +156,6 @@ function Header() {
           ))}
         </nav>
         <div className="hidden items-center gap-5 lg:flex">
-          <a
-            className="inline-flex min-h-11 items-center text-sm font-medium text-secondary hover:text-brand"
-            href="https://main.d1akbqgee68xji.amplifyapp.com"
-          >
-            Sign in
-          </a>
           <Button to="/demo">Book a demo</Button>
         </div>
         <button
@@ -195,12 +189,6 @@ function Header() {
                 {item.label}
               </NavLink>
             ))}
-            <a
-              className="flex min-h-11 items-center rounded px-3 text-sm font-medium text-secondary hover:bg-grey"
-              href="https://main.d1akbqgee68xji.amplifyapp.com"
-            >
-              Sign in
-            </a>
             <Button className="mt-2 w-full" onClick={closeMenu} to="/demo">
               Book a demo
             </Button>
