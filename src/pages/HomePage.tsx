@@ -1,13 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { Mail, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
-import {
-  Button,
-  Card,
-  SampleDataLabel,
-  Section,
-  SectionHeading,
-} from "../components/ui";
+import { Section, SectionHeading } from "../components/ui";
+import HeroCarousel from "../components/HeroCarousel";
 import {
   connectorAvailabilityNote,
   integrationGroups,
@@ -73,123 +67,6 @@ function LazyFeatureTabs() {
   );
 }
 
-const reminders = [
-  {
-    customer: "Northwind Distribution Ltd",
-    amount: "£18,420.00",
-    stage: "Overdue 7",
-    channel: "Email",
-  },
-  {
-    customer: "Al Noor Building Supplies LLC",
-    amount: "AED 64,750.00",
-    stage: "Due today",
-    channel: "WhatsApp",
-  },
-  {
-    customer: "Brightline Retail GmbH",
-    amount: "€9,860.50",
-    stage: "Final notice",
-    channel: "Email",
-  },
-  {
-    customer: "Sri Lakshmi Traders",
-    amount: "₹4,56,000.00",
-    stage: "Overdue 15",
-    channel: "WhatsApp",
-  },
-];
-
-function ApprovalQueue() {
-  return (
-    <Card
-      aria-label="Sample approval queue"
-      className="overflow-hidden p-0 hover:shadow-none"
-    >
-      <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-5 sm:px-6">
-        <div>
-          <h2 className="text-lg font-semibold text-ink">Approval queue</h2>
-          <p className="mt-1 text-sm text-secondary">4 reminders to review</p>
-        </div>
-        <SampleDataLabel />
-      </div>
-      <ul className="divide-y divide-line">
-        {reminders.map(({ customer, amount, stage, channel }) => {
-          const ChannelIcon = channel === "WhatsApp" ? MessageCircle : Mail;
-
-          return (
-            <li
-              className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:px-6"
-              key={stage}
-            >
-              <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-ink">{customer}</p>
-                <p className="mt-1 text-sm font-medium text-ink">{amount}</p>
-              </div>
-              <span className="inline-flex items-center gap-2 text-xs text-secondary">
-                <ChannelIcon aria-hidden="true" className="size-4 text-brand" />
-                <span className="sr-only">Channel: </span>
-                {channel}
-              </span>
-              <div className="col-span-2 flex items-center justify-between gap-3 sm:col-span-1 sm:justify-end">
-                <span
-                  className={`rounded px-2.5 py-1 text-xs font-medium ${
-                    stage === "Due today"
-                      ? "bg-amber-50 text-amber-800"
-                      : "bg-grey text-secondary"
-                  }`}
-                >
-                  {stage}
-                </span>
-                <span className="inline-flex min-h-9 items-center rounded border border-brand px-3 text-xs font-semibold text-brand">
-                  Approve
-                </span>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-    </Card>
-  );
-}
-
-function Hero() {
-  return (
-    <Section className="py-14 sm:py-20 lg:py-24">
-      <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.04fr] lg:gap-16">
-        <div>
-          <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-brand">
-            Accounts receivable, with less chasing
-          </p>
-          <h1 className="max-w-xl text-3xl font-semibold leading-[1.12] tracking-tight text-ink sm:text-4xl lg:text-5xl">
-            Get paid on time, without the awkward follow-ups.
-          </h1>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-secondary sm:text-lg">
-            Due Nudge reads your invoices from your ERP every morning and sends the
-            right reminder on WhatsApp or email — with your approval, your wording and
-            your numbers.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button className="w-full sm:w-auto" to="/demo">
-              Book a demo
-            </Button>
-            <Button
-              className="w-full sm:w-auto"
-              to="/how-it-works"
-              variant="secondary"
-            >
-              See how it works
-            </Button>
-          </div>
-        </div>
-        <div className="min-w-0">
-          <ApprovalQueue />
-        </div>
-      </div>
-    </Section>
-  );
-}
-
 function IntegrationStrip() {
   return (
     <Section className="py-14 sm:py-16" variant="grey">
@@ -240,7 +117,7 @@ function IntegrationStrip() {
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      <HeroCarousel />
       <IntegrationStrip />
       <WhyTeamsSwitch />
       <HomeProcessSteps />

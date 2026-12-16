@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import SiteLayout from "./components/SiteLayout";
 const HomePage = lazy(() => import("./pages/HomePage"));
@@ -9,6 +9,8 @@ const WhatsAppPage = lazy(() => import("./pages/WhatsAppPage"));
 const SecurityPage = lazy(() => import("./pages/SecurityPage"));
 const PricingPage = lazy(() => import("./pages/PricingPage"));
 const DemoPage = lazy(() => import("./pages/DemoPage"));
+const AboutPage = lazy(() => import("./pages/AboutPage"));
+const ContactPage = lazy(() => import("./pages/ContactPage"));
 
 const pages = [
   { path: "/", title: "Home", description: "ERP-connected accounts receivable reminders with less chasing." },
@@ -70,10 +72,55 @@ function RouteMetadata() {
   return null;
 }
 
+function ScrollToTopOnNavigation() {
+  const { hash, pathname } = useLocation();
+
+  useEffect(() => {
+    function handleInternalNavigation(event: MouseEvent) {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const link = target.closest<HTMLAnchorElement>("a[href]");
+      if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
+
+      const destination = new URL(link.href);
+      if (destination.origin !== window.location.origin) return;
+
+      const changingPath = destination.pathname !== window.location.pathname;
+      const clearingHash = Boolean(window.location.hash && !destination.hash);
+      if (changingPath || clearingHash) {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      }
+    }
+
+    document.addEventListener("click", handleInternalNavigation, true);
+    return () =>
+      document.removeEventListener("click", handleInternalNavigation, true);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (hash) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [hash, pathname]);
+
+  return null;
+}
+
 export default function App() {
   return (
     <>
       <RouteMetadata />
+      <ScrollToTopOnNavigation />
       <Suspense
         fallback={
           <div
@@ -95,6 +142,8 @@ export default function App() {
             <Route element={<SecurityPage />} path="/security" />
             <Route element={<PricingPage />} path="/pricing" />
             <Route element={<DemoPage />} path="/demo" />
+            <Route element={<AboutPage />} path="/about" />
+            <Route element={<ContactPage />} path="/contact" />
             {pages
               .filter(
                 ({ path }) =>
@@ -107,6 +156,8 @@ export default function App() {
                     "/security",
                     "/pricing",
                     "/demo",
+                    "/about",
+                    "/contact",
                   ].includes(path),
               )
               .map(({ path, title }) => (

@@ -1,4 +1,6 @@
 export const SHOW_SOCIAL_PROOF = false;
+// TODO: add real names, titles, photos and permission before enabling the team section.
+export const SHOW_TEAM = false;
 
 export const connectorAvailabilityNote =
   "Connector availability depends on your system, edition and region — confirm yours in a demo.";

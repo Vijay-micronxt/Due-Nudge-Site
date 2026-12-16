@@ -18,7 +18,8 @@ import {
   UserRound,
   UsersRound,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Button, Card, IconBadge, Section, SectionHeading } from "../components/ui";
 
 const principles = [
@@ -385,12 +386,14 @@ function PointGrid({
 }
 
 function SecuritySection({
+  anchorAlias,
   children,
   id,
   intro,
   title,
   variant = "white",
 }: {
+  anchorAlias?: string;
   children: React.ReactNode;
   id: string;
   intro?: string;
@@ -398,7 +401,14 @@ function SecuritySection({
   variant?: "white" | "grey";
 }) {
   return (
-    <Section className="scroll-mt-20" id={id} variant={variant}>
+    <Section className="relative scroll-mt-20" id={id} variant={variant}>
+      {anchorAlias && (
+        <span
+          aria-hidden="true"
+          className="absolute left-0 top-0 scroll-mt-20"
+          id={anchorAlias}
+        />
+      )}
       <SectionHeading title={title} subtitle={intro} />
       {children}
     </Section>
@@ -635,6 +645,17 @@ function SecurityFAQ() {
 }
 
 export default function SecurityPage() {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) return;
+    const id = decodeURIComponent(hash.slice(1));
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView();
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [hash]);
+
   return (
     <>
       <Section className="py-14 sm:py-20 lg:py-24">
@@ -681,6 +702,7 @@ export default function SecurityPage() {
       </SecuritySection>
 
       <SecuritySection
+        anchorAlias="accuracy"
         id="accuracy-safeguards"
         intro="The numbers in every reminder come from your books. Full stop."
         title="Accuracy safeguards"
@@ -690,6 +712,7 @@ export default function SecurityPage() {
       </SecuritySection>
 
       <SecuritySection
+        anchorAlias="control"
         id="message-controls"
         intro="Manual approval is the default. Automation is enabled deliberately and stays within configured guardrails."
         title="Automation on your terms"

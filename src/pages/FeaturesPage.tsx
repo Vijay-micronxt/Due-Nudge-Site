@@ -112,6 +112,12 @@ const featureGroups = [
   },
 ] as const;
 
+const featureAnchorAliases: Record<string, string> = {
+  "automated-reminders": "reminders",
+  "payment-links": "payments",
+  "replies-promises": "replies",
+};
+
 function FeatureDetailsMockup({ kind }: { kind: string }) {
   if (kind !== "reports" && kind !== "integrations") {
     return <FeatureMockup featureId={kind} />;
@@ -167,45 +173,54 @@ export default function FeaturesPage() {
           sync with your accounting system.
         </p>
       </Section>
-      {featureGroups.map(({ id, title, promise, icon: Icon, mockup, bullets }, index) => (
-        <Section
-          className="scroll-mt-20"
-          id={id}
-          key={id}
-          variant={index % 2 === 1 ? "grey" : "white"}
-        >
-          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-            <div className={index % 2 === 1 ? "lg:order-2" : ""}>
-              <div className="mb-5 flex items-center gap-3">
-                <span className="inline-flex size-10 items-center justify-center rounded bg-blue-50 text-brand">
-                  <Icon aria-hidden="true" className="size-5" />
-                </span>
-                <span className="text-sm font-semibold text-brand">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+      {featureGroups.map(
+        ({ id, title, promise, icon: Icon, mockup, bullets }, index) => (
+          <Section
+            className="relative scroll-mt-20"
+            id={id}
+            key={id}
+            variant={index % 2 === 1 ? "grey" : "white"}
+          >
+            {featureAnchorAliases[id] && (
+              <span
+                aria-hidden="true"
+                className="absolute left-0 top-0 scroll-mt-20"
+                id={featureAnchorAliases[id]}
+              />
+            )}
+            <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+              <div className={index % 2 === 1 ? "lg:order-2" : ""}>
+                <div className="mb-5 flex items-center gap-3">
+                  <span className="inline-flex size-10 items-center justify-center rounded bg-blue-50 text-brand">
+                    <Icon aria-hidden="true" className="size-5" />
+                  </span>
+                  <span className="text-sm font-semibold text-brand">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <h2 className="text-2xl font-semibold leading-tight text-ink sm:text-3xl">
+                  {title}
+                </h2>
+                <p className="mt-3 text-secondary">{promise}</p>
+                <ul className="mt-5 space-y-3">
+                  {bullets.map((bullet) => (
+                    <li className="flex gap-3 text-sm text-secondary" key={bullet}>
+                      <BadgeCheck
+                        aria-hidden="true"
+                        className="mt-0.5 size-4 shrink-0 text-brand"
+                      />
+                      {bullet}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <h2 className="text-2xl font-semibold leading-tight text-ink sm:text-3xl">
-                {title}
-              </h2>
-              <p className="mt-3 text-secondary">{promise}</p>
-              <ul className="mt-5 space-y-3">
-                {bullets.map((bullet) => (
-                  <li className="flex gap-3 text-sm text-secondary" key={bullet}>
-                    <BadgeCheck
-                      aria-hidden="true"
-                      className="mt-0.5 size-4 shrink-0 text-brand"
-                    />
-                    {bullet}
-                  </li>
-                ))}
-              </ul>
+              <div className={index % 2 === 1 ? "lg:order-1" : ""}>
+                <FeatureDetailsMockup kind={mockup} />
+              </div>
             </div>
-            <div className={index % 2 === 1 ? "lg:order-1" : ""}>
-              <FeatureDetailsMockup kind={mockup} />
-            </div>
-          </div>
-        </Section>
-      ))}
+          </Section>
+        ),
+      )}
       <Section variant="grey">
         <Card className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
           <div>

@@ -37,6 +37,70 @@
   animation: mobile-menu-in 160ms ease-out;
 }
 
+@keyframes hero-carousel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-carousel-exit {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes hero-carousel-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-carousel-enter {
+  animation: hero-carousel-enter 400ms ease both;
+}
+
+.hero-carousel-exit {
+  animation: hero-carousel-exit 400ms ease both;
+}
+
+.hero-carousel-progress-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--color-brand);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.hero-carousel-progress-running {
+  animation: hero-carousel-progress 6000ms linear both;
+}
+
+.hero-carousel-progress-paused {
+  animation-play-state: paused;
+}
+
+.hero-carousel-progress-reduced {
+  animation: none;
+  transform: scaleX(1);
+}
+
 @layer base {
   :root {
     font-family: var(--font-sans);
@@ -78,5 +142,10 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .hero-carousel-enter,
+  .hero-carousel-exit {
+    animation: none !important;
   }
 }
