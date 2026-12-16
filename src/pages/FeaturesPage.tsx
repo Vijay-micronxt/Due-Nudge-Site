@@ -12,7 +12,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { FeatureMockup } from "../components/FeatureTabs";
 import { ReportsDashboard } from "../components/HomeEndSections";
-import { Card, SampleDataLabel, Section } from "../components/ui";
+import { Card, Section } from "../components/ui";
 import { integrationGroups } from "../config/site";
 
 const featureGroups = [
@@ -131,7 +131,6 @@ function FeatureDetailsMockup({ kind }: { kind: string }) {
     <Card aria-label="Integrations mock-up" className="bg-white">
       <div className="mb-4 flex items-center justify-between gap-3">
         <h3 className="font-semibold text-ink">ERP connections</h3>
-        <SampleDataLabel />
       </div>
       <div className="space-y-4">
         {integrationGroups.map(({ title, systems }) => (

@@ -12,7 +12,6 @@ import { Link } from "react-router-dom";
 import {
   Card,
   IconBadge,
-  SampleDataLabel,
   Section,
   SectionHeading,
 } from "./ui";
@@ -60,7 +59,7 @@ const safetyCards = [
 function ReminderPhone() {
   return (
     <div
-      aria-label="Sample WhatsApp reminder phone mock-up"
+      aria-label="WhatsApp reminder phone mock-up"
       className="mx-auto w-full max-w-[19rem] rounded-[2rem] border-4 border-ink bg-white p-3"
       role="group"
     >
@@ -73,9 +72,6 @@ function ReminderPhone() {
           Due Nudge
         </div>
         <div className="rounded border border-line bg-white p-3">
-          <div className="mb-2">
-            <SampleDataLabel />
-          </div>
           <p className="text-xs leading-relaxed text-ink">
             Dear Al Noor Building Supplies, a friendly reminder that 2 invoices
             totalling AED 64,750.00 fall due today (INV-2026-1184, INV-2026-1191).

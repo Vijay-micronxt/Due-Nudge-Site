@@ -7,7 +7,6 @@ import {
 import { Link } from "react-router-dom";
 import {
   Card,
-  SampleDataLabel,
   Section,
   SectionHeading,
 } from "./ui";
@@ -70,14 +69,14 @@ const questions = [
 export function ReportsDashboard() {
   return (
     <div
-      aria-label="Sample collections report dashboard"
+      aria-label="Collections report dashboard"
       className="rounded border border-line bg-white p-4 sm:p-6"
       role="group"
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h3 className="font-semibold text-ink">Collections overview</h3>
         <div
-          aria-label="Sample currency switcher, USD selected"
+          aria-label="Currency switcher, USD selected"
           className="inline-flex items-center gap-1 rounded border border-line bg-grey p-1 text-xs font-semibold"
           role="group"
         >
@@ -93,9 +92,6 @@ export function ReportsDashboard() {
             </span>
           ))}
         </div>
-      </div>
-      <div className="mb-4">
-        <SampleDataLabel />
       </div>
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         {reportStats.map(({ label, value }) => (
@@ -130,7 +126,7 @@ export function ReportsDashboard() {
         <div className="rounded border border-line p-4">
           <p className="mb-3 text-xs font-semibold text-ink">DSO trend</p>
           <svg
-            aria-label="Sample DSO trend: 58, 49 and 43 days over three quarters"
+            aria-label="DSO trend: 58, 49 and 43 days over three quarters"
             className="h-24 w-full"
             preserveAspectRatio="none"
             role="img"

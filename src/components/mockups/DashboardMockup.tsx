@@ -20,7 +20,7 @@ export default function DashboardMockup() {
           Collections overview
         </h3>
         <div
-          aria-label="Sample currency switcher, USD selected"
+          aria-label="Currency switcher, USD selected"
           className="inline-flex items-center gap-1 rounded border border-line bg-grey p-0.5 text-[8px] font-semibold"
           role="group"
         >

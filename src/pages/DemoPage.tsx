@@ -106,7 +106,7 @@ export default function DemoPage() {
         } else {
           const { captchaToken: _captchaToken, ...logPayload } = payload;
           // TODO: connect the CRM by setting VITE_DEMO_FORM_ENDPOINT.
-          console.info("Demo request (Sample submission):", logPayload);
+          console.info("Demo request:", logPayload);
         }
         setSubmitted(true);
       } catch (error) {

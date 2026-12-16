@@ -5,7 +5,7 @@ import HeroCarousel from "./HeroCarousel";
 import type { HeroSlide } from "../content/heroSlides";
 
 function TestMockup() {
-  return <p>Sample data</p>;
+  return <p>Product mock-up</p>;
 }
 
 const slides: HeroSlide[] = [

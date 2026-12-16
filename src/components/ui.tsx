@@ -109,14 +109,6 @@ export function IconBadge({
   );
 }
 
-export function SampleDataLabel() {
-  return (
-    <span className="inline-flex rounded bg-blue-50 px-2.5 py-1 text-xs font-semibold text-brand">
-      Sample data
-    </span>
-  );
-}
-
 export function Card({
   children,
   className = "",

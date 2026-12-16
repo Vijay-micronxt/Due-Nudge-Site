@@ -8,7 +8,6 @@ import {
 import {
   Card,
   IconBadge,
-  SampleDataLabel,
   Section,
   SectionHeading,
 } from "./ui";
@@ -55,7 +54,6 @@ function StepMockup({ index }: { index: number }) {
       <Card aria-label="ERP and accounting system connections" className="bg-white">
         <div className="mb-4 flex items-center justify-between gap-3">
           <h3 className="font-semibold text-ink">Connected systems</h3>
-          <SampleDataLabel />
         </div>
         <div className="space-y-4">
           {integrationGroups.map(({ title, systems }) => (
@@ -77,7 +75,6 @@ function StepMockup({ index }: { index: number }) {
       <Card aria-label="Reminder stages example" className="bg-white">
         <div className="mb-4 flex items-center justify-between gap-3">
           <p className="text-sm font-semibold text-ink">Customer group: Standard terms</p>
-          <SampleDataLabel />
         </div>
         <ol className="space-y-3">
           {["3 days before", "Due date", "Final notice"].map((stage, stageIndex) => (
@@ -100,7 +97,6 @@ function StepMockup({ index }: { index: number }) {
       <Card aria-label="Reminder review example" className="bg-white">
         <div className="flex items-center justify-between gap-3">
           <p className="text-sm font-semibold text-ink">Review reminder</p>
-          <SampleDataLabel />
         </div>
         <div className="mt-4 border-y border-line py-3">
           <p className="text-sm text-ink">Northwind Distribution Ltd</p>
@@ -124,7 +120,6 @@ function StepMockup({ index }: { index: number }) {
             Invoice INV-2026-0877 · €9,860.50
           </p>
         </div>
-        <SampleDataLabel />
       </div>
       <div className="flex items-center gap-3 pt-4">
         <span className="flex size-8 items-center justify-center rounded-full bg-green-50 text-green">

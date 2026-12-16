@@ -12,7 +12,7 @@ import {
   UsersRound,
 } from "lucide-react";
 import { Link } from "react-router-dom";
-import { Button, Card, IconBadge, SampleDataLabel, Section } from "../components/ui";
+import { Button, Card, IconBadge, Section } from "../components/ui";
 import { SHOW_TEAM } from "../config/site";
 
 const problems = [
@@ -163,7 +163,7 @@ export default function AboutPage() {
             </p>
           </div>
           <div
-            aria-label="Sample invoice reminder marked paid"
+            aria-label="Invoice reminder marked paid"
             className="relative mx-auto w-full max-w-xl rounded border border-line bg-white p-5 sm:p-8"
             role="img"
           >
@@ -174,7 +174,6 @@ export default function AboutPage() {
                 </span>
                 Due Nudge
               </span>
-              <SampleDataLabel />
             </div>
             <div className="mt-6 rounded border border-line bg-grey p-4 sm:p-5">
               <div className="flex items-start justify-between gap-3">

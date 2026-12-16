@@ -15,7 +15,6 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
   Card,
   IconBadge,
-  SampleDataLabel,
   Section,
   SectionHeading,
 } from "./ui";
@@ -95,7 +94,6 @@ export function FeatureMockup({ featureId }: { featureId: string }) {
       >
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <h3 className="text-sm font-semibold text-ink">Invoice aging</h3>
-          <SampleDataLabel />
         </div>
         <div className="space-y-3">
           {[
@@ -148,7 +146,6 @@ export function FeatureMockup({ featureId }: { featureId: string }) {
             <MessageCircle aria-hidden="true" className="size-4 text-brand" />
             WhatsApp
           </div>
-          <SampleDataLabel />
         </div>
         <div className="max-w-[18rem] rounded border border-line bg-white p-4">
           <p className="text-sm leading-relaxed text-ink">
@@ -187,7 +184,6 @@ export function FeatureMockup({ featureId }: { featureId: string }) {
               <p className="text-xs text-secondary">Invoice INV-2026-0877</p>
             </div>
           </div>
-          <SampleDataLabel />
         </div>
         <p className="text-xs text-secondary">Balance due</p>
         <p className="mt-1 text-2xl font-semibold text-ink">€9,860.50</p>
@@ -215,7 +211,6 @@ export function FeatureMockup({ featureId }: { featureId: string }) {
             <MessageCircle aria-hidden="true" className="size-4 text-brand" />
             Customer reply
           </div>
-          <SampleDataLabel />
         </div>
         <div className="ml-auto max-w-[18rem] rounded border border-line bg-white p-4">
           <p className="text-sm text-ink">“We&apos;ll transfer on Friday”</p>
@@ -237,7 +232,6 @@ export function FeatureMockup({ featureId }: { featureId: string }) {
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <h3 className="text-sm font-semibold text-ink">Sending mode</h3>
         <div className="flex items-center gap-2">
-          <SampleDataLabel />
           <span className="rounded bg-blue-50 px-2 py-1 text-xs font-medium text-brand">
             Semi-auto
           </span>

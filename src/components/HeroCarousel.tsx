@@ -17,7 +17,7 @@ import {
 } from "react";
 import { Link } from "react-router-dom";
 import { heroSlides, type HeroSlide } from "../content/heroSlides";
-import { Button, SampleDataLabel } from "./ui";
+import { Button } from "./ui";
 
 const SLIDE_DURATION = 6000;
 const SLIDE_TRANSITION = 400;
@@ -312,7 +312,6 @@ export default function HeroCarousel({
                 <span className="size-2.5 rounded-full bg-line" />
               </div>
               <span className="text-xs font-semibold text-ink">Due Nudge</span>
-              <SampleDataLabel />
             </div>
             <div className="relative h-[calc(100%-3rem)] p-3 sm:p-4">
               {previousIndex !== null && visitedIndexes.has(previousIndex) && (
