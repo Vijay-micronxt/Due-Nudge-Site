@@ -276,12 +276,12 @@ export default function AboutPage() {
           Built by people who&apos;ve lived the problem.
         </h2>
         <p className="mt-4 max-w-3xl leading-relaxed text-secondary">
-          Due Nudge is built by <strong className="text-ink">[Company legal name]</strong>,
-          a team with <strong className="text-ink">[x] years</strong> of experience
-          implementing ERP systems and finance processes for distributors,
-          manufacturers and retailers. We saw the same pattern across{" "}
-          <strong className="text-ink">[sectors/regions]</strong>: excellent ERPs,
-          and collections still run on spreadsheets and memory.
+          Due Nudge is built by{" "}
+          <strong className="text-ink">MicroNXT Solution Private Limited</strong>,
+          a Bengaluru team that has spent years implementing ERP systems and
+          finance processes for distributors, manufacturers and retailers. We saw
+          the same pattern everywhere: excellent ERPs, and collections still run
+          on spreadsheets and memory.
         </p>
       </Section>
 

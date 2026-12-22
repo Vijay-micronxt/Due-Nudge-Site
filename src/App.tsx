@@ -11,6 +11,16 @@ const PricingPage = lazy(() => import("./pages/PricingPage"));
 const DemoPage = lazy(() => import("./pages/DemoPage"));
 const AboutPage = lazy(() => import("./pages/AboutPage"));
 const ContactPage = lazy(() => import("./pages/ContactPage"));
+const PrivacyPage = lazy(() =>
+  import("./pages/LegalPage").then(({ PrivacyPage: Page }) => ({
+    default: Page,
+  })),
+);
+const TermsPage = lazy(() =>
+  import("./pages/LegalPage").then(({ TermsPage: Page }) => ({
+    default: Page,
+  })),
+);
 
 const pages = [
   { path: "/", title: "Home", description: "ERP-connected accounts receivable reminders with less chasing." },
@@ -23,8 +33,8 @@ const pages = [
   { path: "/demo", title: "Book a demo", description: "Request a Due Nudge demo for your collections workflow." },
   { path: "/about", title: "About", description: "Learn about Due Nudge and its accounts receivable collections platform." },
   { path: "/contact", title: "Contact", description: "Contact the Due Nudge team." },
-  { path: "/privacy", title: "Privacy", description: "Due Nudge privacy information." },
-  { path: "/terms", title: "Terms", description: "Due Nudge terms of service." },
+  { path: "/privacy", title: "Privacy Policy", description: "How Due Nudge collects, uses and protects personal data." },
+  { path: "/terms", title: "Terms of Use", description: "Terms that apply to use of the Due Nudge website." },
 ];
 
 function PlaceholderPage({ title }: { title: string }) {
@@ -144,6 +154,8 @@ export default function App() {
             <Route element={<DemoPage />} path="/demo" />
             <Route element={<AboutPage />} path="/about" />
             <Route element={<ContactPage />} path="/contact" />
+            <Route element={<PrivacyPage />} path="/privacy" />
+            <Route element={<TermsPage />} path="/terms" />
             {pages
               .filter(
                 ({ path }) =>
@@ -158,6 +170,8 @@ export default function App() {
                     "/demo",
                     "/about",
                     "/contact",
+                    "/privacy",
+                    "/terms",
                   ].includes(path),
               )
               .map(({ path, title }) => (

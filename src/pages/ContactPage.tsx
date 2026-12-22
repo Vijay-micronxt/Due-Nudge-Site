@@ -46,22 +46,22 @@ const contactOptions = [
   {
     title: "Sales",
     description: "Pricing, plans and enterprise requirements.",
-    email: "sales@[your-domain]",
+    email: "sales@micronxt.com",
     topic: "sales",
     icon: Mail,
   },
   {
     title: "Support",
     description: "Existing customers: setup, templates or sending.",
-    email: "support@[your-domain]",
-    hours: "[Support hours, e.g. Mon–Fri, 9:30–18:30 IST]",
+    email: "support@micronxt.com",
+    hours: "Mon–Fri, 9:30–18:30 IST",
     topic: "support",
     icon: LifeBuoy,
   },
   {
     title: "Security & privacy",
     description: "Security questionnaires, DPA requests and vulnerability reports.",
-    email: "security@[your-domain]",
+    email: "security@micronxt.com",
     topic: "security",
     icon: ShieldCheck,
   },
@@ -70,7 +70,7 @@ const contactOptions = [
 const contactFaq = [
   {
     question: "How quickly will you reply?",
-    answer: "Within [one business day] on working days.",
+    answer: "Within one business day on working days.",
   },
   {
     question: "Can I see a demo with my own ERP?",
@@ -84,12 +84,12 @@ const contactFaq = [
   {
     question: "I'm an existing customer with an urgent issue.",
     answer:
-      "Email support@[your-domain] and include your company name and what you were doing.",
+      "Email support@micronxt.com and include your company name and what you were doing.",
   },
   {
     question: "How do I request a DPA or send a security questionnaire?",
     answer:
-      'Email security@[your-domain], or pick "Security & privacy" in the form.',
+      'Email security@micronxt.com, or pick "Security & privacy" in the form.',
   },
 ];
 
@@ -276,7 +276,7 @@ export default function ContactPage() {
     pendingPayloadRef.current = null;
     setSubmitting(false);
     setSubmitError(
-      "The security check failed. Please try again, or email hello@[your-domain].",
+      "The security check failed. Please try again, or email hello@micronxt.com.",
     );
   }, []);
 
@@ -302,7 +302,7 @@ export default function ContactPage() {
       } catch (error) {
         console.error("Contact form submission failed.", error);
         setSubmitError(
-          "Something went wrong sending your message. Please try again, or email hello@[your-domain].",
+          "Something went wrong sending your message. Please try again, or email hello@micronxt.com.",
         );
       } finally {
         pendingPayloadRef.current = null;
@@ -375,7 +375,7 @@ export default function ContactPage() {
     if (value("website")) {
       console.warn("Contact form submission blocked by the honeypot.");
       setSubmitError(
-        "Something went wrong sending your message. Please try again, or email hello@[your-domain].",
+        "Something went wrong sending your message. Please try again, or email hello@micronxt.com.",
       );
       return;
     }
@@ -391,7 +391,7 @@ export default function ContactPage() {
 
     if (endpoint && !captchaSiteKey) {
       setSubmitError(
-        "Contact form security verification isn't configured yet. Please email hello@[your-domain].",
+        "Contact form security verification isn't configured yet. Please email hello@micronxt.com.",
       );
       return;
     }
@@ -418,7 +418,7 @@ export default function ContactPage() {
         pendingPayloadRef.current = null;
         setSubmitting(false);
         setSubmitError(
-          "The security check could not start. Please try again, or email hello@[your-domain].",
+          "The security check could not start. Please try again, or email hello@micronxt.com.",
         );
       }
       return;
@@ -439,7 +439,7 @@ export default function ContactPage() {
         <p className="mt-4 max-w-2xl text-secondary">
           Questions about features, integrations, pricing or security? Tell us a
           little about your business and we&apos;ll get back to you within{" "}
-          <strong className="font-semibold text-ink">[one business day]</strong>.
+          <strong className="font-semibold text-ink">one business day</strong>.
         </p>
       </Section>
 
@@ -489,8 +489,8 @@ export default function ContactPage() {
                 </h2>
                 <p className="mt-3 text-secondary">
                   We&apos;ve received your message and will reply within{" "}
-                  <strong className="font-semibold text-ink">[one business day]</strong>.
-                  For urgent support, email support@[your-domain].
+                  <strong className="font-semibold text-ink">one business day</strong>.
+                  For urgent support, email support@micronxt.com.
                 </p>
               </div>
             ) : (
@@ -663,7 +663,7 @@ export default function ContactPage() {
             <ol className="mt-5 space-y-5">
               {[
                 "We read your message and route it to the right person: sales, product, support or security.",
-                "We reply within [one business day], usually sooner.",
+                "We reply within one business day, usually sooner.",
                 "If it helps, we set up a short call or a tailored demo with your own ERP scenario.",
               ].map((step, index) => (
                 <li className="flex gap-3" key={step}>
@@ -675,6 +675,37 @@ export default function ContactPage() {
               ))}
             </ol>
           </aside>
+        </div>
+      </Section>
+
+      <Section variant="grey">
+        <div className="grid gap-6 rounded border border-line bg-white p-5 sm:grid-cols-2 sm:p-7">
+          <div>
+            <h2 className="text-xl font-semibold text-ink">
+              MicroNXT Solution Private Limited
+            </h2>
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-secondary">
+              No. 308, 3rd Floor, Regent Prime, Property No. 48, Whitefield Main
+              Road, Whitefield, Bengaluru, Karnataka 560066, India
+            </p>
+          </div>
+          <div className="grid gap-3 text-sm sm:grid-cols-2">
+            <p>
+              <span className="block font-semibold text-ink">Email</span>
+              <a
+                className="mt-1 inline-flex min-h-11 items-center text-brand underline underline-offset-2"
+                href="mailto:hello@micronxt.com"
+              >
+                hello@micronxt.com
+              </a>
+            </p>
+            <p>
+              <span className="block font-semibold text-ink">CIN</span>
+              <span className="mt-1 block text-secondary">
+                U74999KA2016PTC092737
+              </span>
+            </p>
+          </div>
         </div>
       </Section>
 

@@ -42,12 +42,7 @@ submission to the browser console.
 - Confirm each connector's availability for the customer's system, edition and
   region during a demo.
 - Replace sample product mock-up data only with approved, verified product data.
-- Fill in or remove the bracketed About and Contact copy in
-  `docs/ABOUT_CONTACT.md`: company legal name, years, sectors/regions, reply-time
-  promise, support hours and the `hello@`, `sales@`, `support@` and `security@`
-  mailboxes.
-- Add verified office address, phone and registration details only if they should
-  be published; add leadership names, titles, photos and permission before
+- Confirm leadership names, titles, photos and permission before
   enabling `SHOW_TEAM`.
 - Publish the Privacy Policy before the contact form goes live.
 - Add testimonial quotes, names, titles, companies and permission, plus approved

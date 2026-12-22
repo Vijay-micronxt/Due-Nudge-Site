@@ -251,7 +251,10 @@ function Footer() {
           ))}
         </div>
         <div className="flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <Wordmark />
+          <div>
+            <Wordmark />
+            <p className="mt-1 text-xs text-secondary">A MicroNXT product</p>
+          </div>
           <p className="text-sm text-secondary">
             Connects with your ERP or accounting system
           </p>

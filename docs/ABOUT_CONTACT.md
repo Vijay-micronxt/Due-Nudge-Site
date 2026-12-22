@@ -78,10 +78,12 @@ facts, or delete the line.*
 
 **Heading:** Built by people who've lived the problem.
 
-Due Nudge is built by **[Company legal name]**, a team with **[x] years** of
-experience implementing ERP systems and finance processes for distributors,
-manufacturers and retailers. We saw the same pattern across **[sectors/regions]**:
+Due Nudge is built by **MicroNXT Solution Private Limited**, a Bengaluru team
+that has spent years implementing ERP systems and finance processes for
+distributors, manufacturers and retailers. We saw the same pattern everywhere:
 excellent ERPs, and collections still run on spreadsheets and memory.
+
+The footer identifies Due Nudge as **a MicroNXT product**.
 
 *Timeline (optional):*
 - **[Year]:** started with collections automation for ERPNext customers.
@@ -138,8 +140,8 @@ traced, and customers' choices are always respected.
 **H1:** Talk to the Due Nudge team.
 
 **Subtitle:** Questions about features, integrations, pricing or security? Tell us
-a little about your business and we'll get back to you within **[one business
-day]**.
+a little about your business and we'll get back to you within **one business
+day**.
 
 ## Contact options
 
@@ -149,11 +151,11 @@ line and an action.*
 1. **Book a demo:** see Due Nudge with your own collections scenario. → Button
    *Book a demo* (`/demo`).
 2. **Sales:** pricing, plans and enterprise requirements. →
-   `sales@[your-domain]`
+   `sales@micronxt.com`
 3. **Support:** existing customers: help with setup, templates or sending. →
-   `support@[your-domain]` · *[Support hours, e.g. Mon–Fri, 9:30–18:30 IST]*
+   `support@micronxt.com` · Mon–Fri, 9:30–18:30 IST
 4. **Security & privacy:** security questionnaires, DPA requests, vulnerability
-   reports. → `security@[your-domain]`
+   reports. → `security@micronxt.com`
 
 *Optional, only if you want to show it:* **WhatsApp:** chat with us on WhatsApp →
 `[WhatsApp business number]` (a `https://wa.me/<number>` link).
@@ -182,11 +184,11 @@ line and an action.*
 **Button:** Send message
 
 **Success state:** "Thanks, [first name]. We've received your message and will
-reply within [one business day]. For urgent support, email
-support@[your-domain]."
+reply within one business day. For urgent support, email
+support@micronxt.com."
 
 **Error state:** "Something went wrong sending your message. Please try again, or
-email hello@[your-domain]."
+email hello@micronxt.com."
 
 *Submission method and spam protection: POST to `VITE_CONTACT_FORM_ENDPOINT`
 (falls back to logging in the console), a honeypot field and an invisible CAPTCHA.
@@ -195,7 +197,7 @@ Pre-select the topic from `?topic=` (for example `/contact?topic=security`).*
 **What happens next** *(right column, three numbered steps):*
 1. We read your message and route it to the right person: sales, product, support
    or security.
-2. We reply within **[one business day]**, usually sooner.
+2. We reply within **one business day**, usually sooner.
 3. If it helps, we set up a short call or a tailored demo with your own ERP
    scenario.
 
@@ -203,11 +205,11 @@ Pre-select the topic from `?topic=` (for example `/contact?topic=security`).*
 
 *Only show the fields that are filled in.*
 
-- **[Company legal name]**
-- **[Registered office address, line 1]**, **[City, State, PIN / Postcode]**,
-  **[Country]**
-- **Phone:** [number] · **Email:** hello@[your-domain]
-- **[Company registration / CIN, GSTIN, VAT number]**, if you want to show them.
+- **MicroNXT Solution Private Limited**
+- No. 308, 3rd Floor, Regent Prime, Property No. 48, Whitefield Main Road,
+  Whitefield, Bengaluru, Karnataka 560066, India
+- **Email:** hello@micronxt.com
+- **CIN:** U74999KA2016PTC092737
 
 *Optional map: avoid third-party map embeds that set cookies. Use a static map
 image or a "Get directions" link instead.*
@@ -227,27 +229,23 @@ automation to your projects.
 
 *Accordion.*
 
-- **How quickly will you reply?** Within [one business day] on working days.
+- **How quickly will you reply?** Within one business day on working days.
 - **Can I see a demo with my own ERP?** Yes. Pick your system in the demo form and
   we'll tailor it.
 - **Do you work with companies outside India?** Yes. Due Nudge supports multiple
   currencies and companies, and works with customers in the Gulf, Europe and
   beyond.
 - **I'm an existing customer with an urgent issue.** Email
-  support@[your-domain] and include your company name and what you were doing.
+  support@micronxt.com and include your company name and what you were doing.
 - **How do I request a DPA or send a security questionnaire?** Email
-  security@[your-domain], or pick "Security & privacy" in the form.
+  security@micronxt.com, or pick "Security & privacy" in the form.
 
 ---
 
 # To fill in before publishing (not for the website)
 
-- [ ] Company legal name, registered address, phone, registration numbers
-  (CIN/GSTIN/VAT)
-- [ ] Mailboxes with owners: `hello@`, `sales@`, `support@`, `security@` on your
-  domain
-- [ ] Reply-time promise ("one business day") and support hours: only what you
-  can keep
+- [ ] Confirm leadership, customer names and phone or WhatsApp number
+- [ ] Confirm all published mailboxes are monitored by the responsible teams
 - [ ] Our story: real years, sectors and regions; remove the connector milestone
   until launched
 - [ ] Leadership: real names, titles, photos and permission (keep `SHOW_TEAM =
