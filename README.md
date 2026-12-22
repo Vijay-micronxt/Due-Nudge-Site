@@ -12,6 +12,9 @@ npm run build
 npm test
 ```
 
+The production build prerenders each public route into `dist/` with its page
+content and route-specific SEO metadata.
+
 ## Demo form endpoint
 
 Set `VITE_DEMO_FORM_ENDPOINT` in a local `.env.local` file to the URL that

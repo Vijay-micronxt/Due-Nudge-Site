@@ -1,7 +1,10 @@
 import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import SiteLayout from "./components/SiteLayout";
-import { erpLandingPages } from "./content/erpLandingPages";
+import {
+  getPageMetadata,
+  sitePages,
+} from "./content/pageMetadata";
 const HomePage = lazy(() => import("./pages/HomePage"));
 const FeaturesPage = lazy(() => import("./pages/FeaturesPage"));
 const IntegrationsPage = lazy(() => import("./pages/IntegrationsPage"));
@@ -24,21 +27,6 @@ const TermsPage = lazy(() =>
 );
 const ErpLandingPage = lazy(() => import("./pages/ErpLandingPage"));
 
-const pages = [
-  { path: "/", title: "Accounts Receivable Automation", description: "Automate ERP-connected invoice reminders on WhatsApp and email with approvals, secure pay links and automatic payment updates." },
-  { path: "/features", title: "Accounts Receivable Software Features", description: "Explore automated reminders, WhatsApp and email messaging, secure pay links, reply tracking, approvals and collections reporting." },
-  { path: "/integrations", title: "ERP and Accounting Integrations", description: "Connect Due Nudge to Microsoft Dynamics 365, NetSuite, Sage, SAP Business One, Odoo, accounting systems or an in-house ERP." },
-  { path: "/how-it-works", title: "How ERP Accounts Receivable Automation Works", description: "See how Due Nudge reads invoices, prepares approved reminders, collects payments and updates your ERP automatically." },
-  { path: "/whatsapp", title: "WhatsApp Invoice Reminders", description: "Send approved invoice reminders and secure payment links on WhatsApp, with customer controls and delivery receipts." },
-  { path: "/security", title: "ERP Payment Reminder Security", description: "Review Due Nudge controls for ERP accuracy, approvals, payment verification, data protection and audit trails." },
-  { path: "/pricing", title: "Due Nudge Pricing", description: "Compare Growth, Business and Enterprise options and discuss the right Due Nudge plan for your collections workflow." },
-  { path: "/demo", title: "Book an Accounts Receivable Demo", description: "Book a tailored Due Nudge demo for your ERP, invoice volume and accounts receivable workflow." },
-  { path: "/about", title: "About Due Nudge and MicroNXT", description: "Learn how MicroNXT built Due Nudge to improve accounts receivable collections with accurate, controlled reminders." },
-  { path: "/contact", title: "Contact Due Nudge", description: "Contact the Due Nudge team about integrations, pricing, security or a product demonstration." },
-  { path: "/privacy", title: "Privacy Policy", description: "Read how MicroNXT Solution Private Limited collects, uses and protects personal data in Due Nudge and on this website." },
-  { path: "/terms", title: "Website Terms of Use", description: "Review the terms that apply to use of the Due Nudge website." },
-];
-
 function PlaceholderPage({ title }: { title: string }) {
   return (
     <div className="mx-auto flex min-h-[32rem] max-w-content items-start px-5 py-20 sm:px-8 sm:py-28">
@@ -58,17 +46,7 @@ function RouteMetadata() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const erpPage = erpLandingPages.find(
-      ({ slug }) => pathname === `/integrations/${slug}`,
-    );
-    const page = pages.find((candidate) => candidate.path === pathname) ??
-      (erpPage
-        ? {
-            path: `/integrations/${erpPage.slug}`,
-            title: erpPage.title,
-            description: erpPage.description,
-          }
-        : undefined);
+    const page = getPageMetadata(pathname);
     document.title = page ? `${page.title} | Due Nudge` : "Due Nudge | Accounts receivable automation";
     const description = page?.description ?? "Due Nudge accounts receivable reminders.";
 
@@ -212,7 +190,7 @@ export default function App() {
               element={<ErpLandingPage />}
               path="/integrations/:systemSlug"
             />
-            {pages
+            {sitePages
               .filter(
                 ({ path }) =>
                   ![
