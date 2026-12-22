@@ -145,9 +145,15 @@ An interactive "Features" section.
    - Delivery and read receipts.
    - Mock-up: a chat bubble with ticks.
 3. **Makes paying easy**
-   - Pay-now link per invoice.
-   - Balance re-checked right before sending.
+   - A secure, exact-amount Pay-by-link in every invoice reminder.
+   - One link per invoice through Razorpay, Paytm or Mswipe.
+   - UPI, cards, net banking and supported wallets, based on the gateway.
+   - Links appear on WhatsApp and as a Pay column in email.
+   - Balances are rechecked after part payments and credit notes.
+   - Old links close when amounts change or invoices settle.
    - Thank-you message after payment.
+   - Gateway-confirmed payments post once to the ERP as a Payment Entry.
+   - Hourly reconciliation closes missed notifications and delivery gaps.
    - Mock-up: a pay page card.
 4. **Understands replies**
    - Reads "paid yesterday", "will pay Friday" and "wrong amount".

@@ -34,9 +34,9 @@ export const processSteps = [
   },
   {
     title: "Get paid",
-    summary: "Payment links help customers pay; recorded payments stop reminders.",
+    summary: "Give customers one secure link, then reconcile and stop chasing automatically.",
     description:
-      "Give customers a pay-now link. When a payment is recorded in your accounting system, Due Nudge stops the reminders.",
+      "Add a secure, exact-amount pay link to WhatsApp or email. The customer pays through your Razorpay, Paytm or Mswipe account, the gateway confirms it, and Due Nudge posts the payment once to the ERP.",
   },
 ] as const;
 

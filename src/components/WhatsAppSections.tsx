@@ -21,6 +21,7 @@ const spotlightPoints = [
   "Customers opt in and can reply STOP.",
   "Quiet hours and holidays respected.",
   "At most one reminder a day.",
+  "A secure, exact-amount Pay now link in every invoice reminder.",
 ];
 
 const safetyCards = [

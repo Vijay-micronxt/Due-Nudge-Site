@@ -52,6 +52,11 @@ const questions = [
     answer: "The official WhatsApp Business API.",
   },
   {
+    question: "Can customers pay from a reminder?",
+    answer:
+      "Yes. Due Nudge can add a secure, invoice-specific Pay now link to WhatsApp and a Pay column to email. Customers pay through your Razorpay, Paytm or Mswipe account using the methods that gateway supports.",
+  },
+  {
     question: "What if a customer already paid?",
     answer:
       "The balance is re-checked right before sending, and reminders stop when payment is recorded.",

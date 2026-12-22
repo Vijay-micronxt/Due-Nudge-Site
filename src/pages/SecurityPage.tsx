@@ -220,19 +220,19 @@ const consentPoints = [
 const paymentPoints = [
   {
     title: "Your gateway, your account",
-    text: "Pay-now links are created in your payment gateway account. Funds settle directly to you; Due Nudge does not hold money.",
+    text: "Create secure pay links through your Razorpay, Paytm or Mswipe account. Customers can use the payment methods supported by that gateway.",
   },
   {
-    title: "No card or bank data",
-    text: "Customers enter card and bank details on the gateway's secure page. Due Nudge does not see or store them.",
+    title: "Exact amount, every time",
+    text: "Each link is created for one invoice at the outstanding amount after part payments and credit notes are applied. Old links close when the amount changes or the invoice settles.",
   },
   {
-    title: "One link per invoice",
-    text: "Links match the invoice's outstanding amount, expire on a configured schedule and are cancelled when the invoice is paid.",
+    title: "Gateway-confirmed",
+    text: "A payment counts only after the gateway confirms it, so a fake paid screen cannot close the invoice.",
   },
   {
-    title: "Confirmed by the gateway",
-    text: "A payment counts when the gateway confirms it, then is recorded in your ERP for reconciliation.",
+    title: "Posted once to the ERP",
+    text: "Hourly reconciliation catches missed notifications and closed browser tabs. The gateway payment becomes a Payment Entry in the ERP only once, with every gateway call logged and secrets hidden for auditors.",
   },
 ];
 

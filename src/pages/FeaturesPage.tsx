@@ -46,14 +46,16 @@ const featureGroups = [
   {
     id: "payment-links",
     title: "Payment links",
-    promise: "Make the next step clear when a customer is ready to pay.",
+    promise: "Turn every reminder into a clear, secure route to payment.",
     icon: CircleDollarSign,
     mockup: "makes-paying-easy",
     bullets: [
-      "Pay-now link per invoice.",
-      "Balance re-checked right before sending.",
-      "Thank-you message after payment.",
-      "Reminders stop when payment is recorded.",
+      "Pay-by-link in every reminder, with the exact amount due.",
+      "One secure link per invoice for Razorpay, Paytm or Mswipe.",
+      "UPI, cards, net banking and supported wallets, based on the gateway.",
+      "Amount and credit updates applied before the link is sent.",
+      "Gateway-confirmed payments posted once to the ERP.",
+      "Old links close after settlement or when the amount changes.",
     ],
   },
   {

@@ -55,9 +55,10 @@ const features: Feature[] = [
     title: "Makes paying easy",
     icon: CircleDollarSign,
     bullets: [
-      "Pay-now link per invoice.",
-      "Balance re-checked right before sending.",
-      "Thank-you message after payment.",
+      "A secure, exact-amount link for every invoice.",
+      "Razorpay, Paytm or Mswipe, with methods supported by the gateway.",
+      "Pay now in WhatsApp and a Pay column in email.",
+      "Gateway-confirmed payment posted once to the ERP.",
     ],
   },
   {
