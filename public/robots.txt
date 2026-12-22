@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://micronxt.com/sitemap.xml

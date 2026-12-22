@@ -267,27 +267,46 @@ export function TestimonialsAndResults() {
 
 export function HomeFAQ() {
   return (
-    <Section variant="grey">
-      <SectionHeading
-        eyebrow="FAQ"
-        title="Questions, answered"
-        subtitle="Still have questions? Get in touch and we’ll be happy to help."
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: questions.map(({ question, answer }) => ({
+              "@type": "Question",
+              name: question,
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: answer,
+              },
+            })),
+          }),
+        }}
       />
-      <div className="space-y-3">
-        {questions.map(({ question, answer }) => (
-          <details className="group rounded border border-line bg-white px-4" key={question}>
-            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-3 text-sm font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
-              {question}
-              <ChevronDown
-                aria-hidden="true"
-                className="size-4 shrink-0 text-secondary transition-transform group-open:rotate-180"
-              />
-            </summary>
-            <p className="max-w-3xl pb-4 pr-8 text-sm text-secondary">{answer}</p>
-          </details>
-        ))}
-      </div>
-    </Section>
+      <Section variant="grey">
+        <SectionHeading
+          eyebrow="FAQ"
+          title="Questions, answered"
+          subtitle="Still have questions? Get in touch and we’ll be happy to help."
+        />
+        <div className="space-y-3">
+          {questions.map(({ question, answer }) => (
+            <details className="group rounded border border-line bg-white px-4" key={question}>
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-3 text-sm font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
+                {question}
+                <ChevronDown
+                  aria-hidden="true"
+                  className="size-4 shrink-0 text-secondary transition-transform group-open:rotate-180"
+                />
+              </summary>
+              <p className="max-w-3xl pb-4 pr-8 text-sm text-secondary">{answer}</p>
+            </details>
+          ))}
+        </div>
+      </Section>
+    </>
   );
 }
 

@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import SiteLayout from "./components/SiteLayout";
+import { erpLandingPages } from "./content/erpLandingPages";
 const HomePage = lazy(() => import("./pages/HomePage"));
 const FeaturesPage = lazy(() => import("./pages/FeaturesPage"));
 const IntegrationsPage = lazy(() => import("./pages/IntegrationsPage"));
@@ -21,20 +22,21 @@ const TermsPage = lazy(() =>
     default: Page,
   })),
 );
+const ErpLandingPage = lazy(() => import("./pages/ErpLandingPage"));
 
 const pages = [
-  { path: "/", title: "Home", description: "ERP-connected accounts receivable reminders with less chasing." },
-  { path: "/features", title: "Features", description: "Explore Due Nudge collections features, from invoice reminders to reporting." },
-  { path: "/integrations", title: "Integrations", description: "Explore Due Nudge connections for enterprise ERPs, accounting systems and in-house platforms." },
-  { path: "/how-it-works", title: "How it works", description: "How Due Nudge connects invoices, reminders, approvals and payment updates." },
-  { path: "/whatsapp", title: "WhatsApp", description: "WhatsApp payment reminders with customer consent and team controls." },
-  { path: "/security", title: "Security", description: "How Due Nudge keeps accounting data and reminder workflows controlled." },
-  { path: "/pricing", title: "Pricing", description: "Discuss Due Nudge plans and pricing with the team." },
-  { path: "/demo", title: "Book a demo", description: "Request a Due Nudge demo for your collections workflow." },
-  { path: "/about", title: "About", description: "Learn about Due Nudge and its accounts receivable collections platform." },
-  { path: "/contact", title: "Contact", description: "Contact the Due Nudge team." },
-  { path: "/privacy", title: "Privacy Policy", description: "How Due Nudge collects, uses and protects personal data." },
-  { path: "/terms", title: "Terms of Use", description: "Terms that apply to use of the Due Nudge website." },
+  { path: "/", title: "Accounts Receivable Automation", description: "Automate ERP-connected invoice reminders on WhatsApp and email with approvals, secure pay links and automatic payment updates." },
+  { path: "/features", title: "Accounts Receivable Software Features", description: "Explore automated reminders, WhatsApp and email messaging, secure pay links, reply tracking, approvals and collections reporting." },
+  { path: "/integrations", title: "ERP and Accounting Integrations", description: "Connect Due Nudge to Microsoft Dynamics 365, NetSuite, Sage, SAP Business One, Odoo, accounting systems or an in-house ERP." },
+  { path: "/how-it-works", title: "How ERP Accounts Receivable Automation Works", description: "See how Due Nudge reads invoices, prepares approved reminders, collects payments and updates your ERP automatically." },
+  { path: "/whatsapp", title: "WhatsApp Invoice Reminders", description: "Send approved invoice reminders and secure payment links on WhatsApp, with customer controls and delivery receipts." },
+  { path: "/security", title: "ERP Payment Reminder Security", description: "Review Due Nudge controls for ERP accuracy, approvals, payment verification, data protection and audit trails." },
+  { path: "/pricing", title: "Due Nudge Pricing", description: "Compare Growth, Business and Enterprise options and discuss the right Due Nudge plan for your collections workflow." },
+  { path: "/demo", title: "Book an Accounts Receivable Demo", description: "Book a tailored Due Nudge demo for your ERP, invoice volume and accounts receivable workflow." },
+  { path: "/about", title: "About Due Nudge and MicroNXT", description: "Learn how MicroNXT built Due Nudge to improve accounts receivable collections with accurate, controlled reminders." },
+  { path: "/contact", title: "Contact Due Nudge", description: "Contact the Due Nudge team about integrations, pricing, security or a product demonstration." },
+  { path: "/privacy", title: "Privacy Policy", description: "Read how MicroNXT Solution Private Limited collects, uses and protects personal data in Due Nudge and on this website." },
+  { path: "/terms", title: "Website Terms of Use", description: "Review the terms that apply to use of the Due Nudge website." },
 ];
 
 function PlaceholderPage({ title }: { title: string }) {
@@ -56,8 +58,18 @@ function RouteMetadata() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const page = pages.find((candidate) => candidate.path === pathname);
-    document.title = page ? `${page.title} | Due Nudge` : "Due Nudge";
+    const erpPage = erpLandingPages.find(
+      ({ slug }) => pathname === `/integrations/${slug}`,
+    );
+    const page = pages.find((candidate) => candidate.path === pathname) ??
+      (erpPage
+        ? {
+            path: `/integrations/${erpPage.slug}`,
+            title: erpPage.title,
+            description: erpPage.description,
+          }
+        : undefined);
+    document.title = page ? `${page.title} | Due Nudge` : "Due Nudge | Accounts receivable automation";
     const description = page?.description ?? "Due Nudge accounts receivable reminders.";
 
     function setMeta(attribute: "name" | "property", key: string, content: string) {
@@ -76,7 +88,47 @@ function RouteMetadata() {
     setMeta("property", "og:title", document.title);
     setMeta("property", "og:description", description);
     setMeta("property", "og:type", "website");
-    setMeta("property", "og:url", `${window.location.origin}${pathname}`);
+    setMeta("property", "og:url", `https://micronxt.com${pathname}`);
+    setMeta("property", "og:locale", "en_IN");
+    setMeta("property", "og:site_name", "Due Nudge");
+
+    setMeta("name", "twitter:card", "summary");
+    setMeta("name", "twitter:title", document.title);
+    setMeta("name", "twitter:description", description);
+
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.append(canonical);
+    }
+    canonical.href = `https://micronxt.com${pathname}`;
+
+    const schemaId = "route-breadcrumb-schema";
+    document.getElementById(schemaId)?.remove();
+    if (pathname !== "/") {
+      const breadcrumbSchema = document.createElement("script");
+      breadcrumbSchema.id = schemaId;
+      breadcrumbSchema.type = "application/ld+json";
+      const position = [
+        { name: "Home", item: "https://micronxt.com/" },
+        {
+          name: page?.title ?? "Page",
+          item: `https://micronxt.com${pathname}`,
+        },
+      ];
+      breadcrumbSchema.text = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: position.map((item, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: item.name,
+          item: item.item,
+        })),
+      });
+      document.head.append(breadcrumbSchema);
+    }
   }, [pathname]);
 
   return null;
@@ -156,6 +208,10 @@ export default function App() {
             <Route element={<ContactPage />} path="/contact" />
             <Route element={<PrivacyPage />} path="/privacy" />
             <Route element={<TermsPage />} path="/terms" />
+            <Route
+              element={<ErpLandingPage />}
+              path="/integrations/:systemSlug"
+            />
             {pages
               .filter(
                 ({ path }) =>

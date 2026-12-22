@@ -5,6 +5,7 @@ import {
   connectorAvailabilityNote,
   integrationGroups,
 } from "../config/site";
+import { erpLandingPages } from "../content/erpLandingPages";
 
 const connectionSteps = [
   {
@@ -32,9 +33,11 @@ export default function IntegrationsPage() {
           Connect to the ERP or accounting system you already run
         </h1>
         <p className="mt-4 max-w-3xl text-secondary">
-          Due Nudge reads customers, invoices and payments from your system, sends
-          reminders, and stops when payment is recorded there. Your finance team
-          continues working in its existing system.
+          Automate accounts receivable without replacing your ERP or accounting
+          system. Due Nudge reads customers, invoices, credit notes and payments,
+          sends approved reminders and stops chasing as soon as payment is
+          confirmed. Confirm connector availability for your edition and region
+          before implementation.
         </p>
       </Section>
       <Section className="pt-4 sm:pt-6">
@@ -56,6 +59,15 @@ export default function IntegrationsPage() {
                         ? "Connect via API or scheduled export."
                         : "Discuss the connector for your system, edition and region with our team."}
                     </p>
+                    {erpLandingPages.find((page) => page.system === demoSystem) && (
+                      <Link
+                        className="mt-3 inline-flex min-h-11 items-center self-start text-sm font-medium text-secondary hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                        to={`/integrations/${erpLandingPages.find((page) => page.system === demoSystem)?.slug}`}
+                      >
+                        Explore {name} workflows
+                        <span aria-hidden="true" className="ml-1">→</span>
+                      </Link>
+                    )}
                     <Link
                       className="mt-4 inline-flex min-h-11 items-center self-start text-sm font-semibold text-brand hover:text-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                       to={`/demo?system=${encodeURIComponent(demoSystem)}`}
