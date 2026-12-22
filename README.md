@@ -15,6 +15,15 @@ npm test
 The production build prerenders each public route into `dist/` with its page
 content and route-specific SEO metadata.
 
+Set `VITE_PRODUCT_NAME` in Vercel to change the product name site-wide. This is
+applied at build time to visible copy, form text, titles, metadata and structured
+data; it defaults to `Due Nudge`.
+
+Set `VITE_SITE_URL` to the canonical site origin in Vercel (for example,
+`https://your-domain.example`). The build uses it for canonicals, social URLs,
+structured data, the sitemap, robots file and legal-page domain references. If
+unset, it temporarily defaults to `https://micronxt.com`.
+
 ## Demo form endpoint
 
 Set `VITE_DEMO_FORM_ENDPOINT` in a local `.env.local` file to the URL that

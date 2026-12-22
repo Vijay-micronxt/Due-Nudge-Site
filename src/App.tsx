@@ -3,6 +3,8 @@ import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import SiteLayout from "./components/SiteLayout";
 import {
   getPageMetadata,
+  productName,
+  siteUrl,
   sitePages,
 } from "./content/pageMetadata";
 const HomePage = lazy(() => import("./pages/HomePage"));
@@ -47,8 +49,11 @@ function RouteMetadata() {
 
   useEffect(() => {
     const page = getPageMetadata(pathname);
-    document.title = page ? `${page.title} | Due Nudge` : "Due Nudge | Accounts receivable automation";
-    const description = page?.description ?? "Due Nudge accounts receivable reminders.";
+    document.title = page
+      ? `${page.title} | ${productName}`
+      : `${productName} | Accounts receivable automation`;
+    const description =
+      page?.description ?? `${productName} accounts receivable reminders.`;
 
     function setMeta(attribute: "name" | "property", key: string, content: string) {
       let tag = document.head.querySelector<HTMLMetaElement>(
@@ -66,9 +71,9 @@ function RouteMetadata() {
     setMeta("property", "og:title", document.title);
     setMeta("property", "og:description", description);
     setMeta("property", "og:type", "website");
-    setMeta("property", "og:url", `https://micronxt.com${pathname}`);
+    setMeta("property", "og:url", `${siteUrl}${pathname}`);
     setMeta("property", "og:locale", "en_IN");
-    setMeta("property", "og:site_name", "Due Nudge");
+    setMeta("property", "og:site_name", productName);
 
     setMeta("name", "twitter:card", "summary");
     setMeta("name", "twitter:title", document.title);
@@ -80,7 +85,7 @@ function RouteMetadata() {
       canonical.rel = "canonical";
       document.head.append(canonical);
     }
-    canonical.href = `https://micronxt.com${pathname}`;
+    canonical.href = `${siteUrl}${pathname}`;
 
     const schemaId = "route-breadcrumb-schema";
     document.getElementById(schemaId)?.remove();
@@ -89,10 +94,10 @@ function RouteMetadata() {
       breadcrumbSchema.id = schemaId;
       breadcrumbSchema.type = "application/ld+json";
       const position = [
-        { name: "Home", item: "https://micronxt.com/" },
+        { name: "Home", item: `${siteUrl}/` },
         {
           name: page?.title ?? "Page",
-          item: `https://micronxt.com${pathname}`,
+          item: `${siteUrl}${pathname}`,
         },
       ];
       breadcrumbSchema.text = JSON.stringify({

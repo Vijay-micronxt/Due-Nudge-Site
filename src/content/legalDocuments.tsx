@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { siteUrl } from "./pageMetadata";
+
+const siteDomain = siteUrl.replace(/^https?:\/\//, "");
 
 type LegalSection = {
   id: string;
@@ -26,7 +29,7 @@ export const privacySections: LegalSection[] = [
         </p>
         <BulletList>
           <li>
-            visit our website <strong>micronxt.com</strong> (the &quot;Website&quot;);
+            visit our website <strong>{siteDomain}</strong> (the &quot;Website&quot;);
           </li>
           <li>contact us or request a demo;</li>
           <li>
@@ -417,7 +420,7 @@ export const termsSections: LegalSection[] = [
       <>
         <p>
           These Terms of Use (&quot;Terms&quot;) apply to your use of the
-          website <strong>micronxt.com</strong> (the &quot;Website&quot;),
+          website <strong>{siteDomain}</strong> (the &quot;Website&quot;),
           operated by <strong>MicroNXT Solution Private Limited</strong>
           (&quot;Due Nudge&quot;, &quot;we&quot;, &quot;us&quot;), registered
           office No. 308, 3rd Floor, Regent Prime, Property No. 48, Whitefield

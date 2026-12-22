@@ -46,7 +46,7 @@ function replaceMeta(html, attribute, name, content) {
   );
 }
 
-function addBreadcrumbSchema(html, page) {
+function addBreadcrumbSchema(html, page, siteUrl) {
   if (page.path === "/") return html;
   const schema = {
     "@context": "https://schema.org",
@@ -56,13 +56,13 @@ function addBreadcrumbSchema(html, page) {
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://micronxt.com/",
+        item: `${siteUrl}/`,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: page.title,
-        item: `https://micronxt.com${page.path}`,
+        item: `${siteUrl}${page.path}`,
       },
     ],
   };
@@ -115,9 +115,12 @@ try {
   const { StaticRouter } = await vite.ssrLoadModule(
     fileURLToPath(import.meta.resolve("react-router-dom")),
   );
-  const { getPageMetadata, publicRoutes } = await vite.ssrLoadModule(
-    "/src/content/pageMetadata.ts",
-  );
+  const {
+    getPageMetadata,
+    productName,
+    publicRoutes,
+    siteUrl,
+  } = await vite.ssrLoadModule("/src/content/pageMetadata.ts");
   const template = await readFile(
     path.join(outputDirectory, "index.html"),
     "utf8",
@@ -128,12 +131,13 @@ try {
     if (!page) throw new Error(`Missing page metadata for ${route}`);
 
     const markup = await renderRoute(App, StaticRouter, route);
-    const title = `${page.title} | Due Nudge`;
-    const canonical = `https://micronxt.com${page.path}`;
+    const title = `${page.title} | ${productName}`;
+    const canonical = `${siteUrl}${page.path}`;
     let html = template
+      .replaceAll("https://micronxt.com", siteUrl)
       .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`)
       .replace(
-        '<link rel="canonical" href="https://micronxt.com/" />',
+        `<link rel="canonical" href="${siteUrl}/" />`,
         `<link rel="canonical" href="${canonical}" />`,
       );
 
@@ -141,9 +145,10 @@ try {
     html = replaceMeta(html, "property", "og:title", title);
     html = replaceMeta(html, "property", "og:description", page.description);
     html = replaceMeta(html, "property", "og:url", canonical);
+    html = replaceMeta(html, "property", "og:site_name", productName);
     html = replaceMeta(html, "name", "twitter:title", title);
     html = replaceMeta(html, "name", "twitter:description", page.description);
-    html = addBreadcrumbSchema(html, page).replace(
+    html = addBreadcrumbSchema(html, page, siteUrl).replace(
       '<div id="root"></div>',
       `<div id="root">${markup}</div>`,
     );
@@ -154,6 +159,15 @@ try {
     await mkdir(path.dirname(destination), { recursive: true });
     await writeFile(destination, html);
     console.log(`Prerendered ${route}`);
+  }
+
+  for (const publicFile of ["robots.txt", "sitemap.xml"]) {
+    const filePath = path.join(outputDirectory, publicFile);
+    const content = await readFile(filePath, "utf8");
+    await writeFile(
+      filePath,
+      content.replaceAll("https://micronxt.com", siteUrl),
+    );
   }
 } finally {
   await vite.close();

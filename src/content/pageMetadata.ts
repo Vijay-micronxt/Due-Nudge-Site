@@ -1,4 +1,13 @@
+/// <reference types="vite/client" />
+
 import { erpLandingPages } from "./erpLandingPages";
+
+export const productName =
+  import.meta.env?.VITE_PRODUCT_NAME?.trim() || "Due Nudge";
+
+export const siteUrl = (
+  import.meta.env?.VITE_SITE_URL?.trim() || "https://micronxt.com"
+).replace(/\/+$/, "");
 
 export const sitePages = [
   { path: "/", title: "Accounts Receivable Automation", description: "Automate ERP-connected invoice reminders on WhatsApp and email with approvals, secure pay links and automatic payment updates." },
