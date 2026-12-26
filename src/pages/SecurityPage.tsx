@@ -278,31 +278,29 @@ const auditDetails = [
 
 const privacyPoints = [
   {
-    title: "Clear roles",
-    text: "You are the data controller. Due Nudge acts as your data processor; a Data Processing Agreement is available on request.",
+    title: "You remain the controller / Data Fiduciary",
+    text: "Your organization decides why and how customer data is used, provides required notices and establishes a lawful basis. For service data, Due Nudge processes it on your instructions under the customer agreement and DPA.",
   },
   {
-    title: "Purpose limitation",
-    text: "Customer contact data is used to send collection messages you approve and process replies.",
+    title: "ERPNext is your data environment",
+    text: "For ERPNext deployments, Due Nudge records remain in your ERPNext environment. Hosting location, access, backups and your organization's privacy controls depend on how that ERPNext environment is configured.",
   },
   {
-    title: "Retention controls",
-    text: "Configurable retention periods and automatic removal of older message and AI logs are planned.",
-    status: "Planned",
+    title: "Collection data is purpose-limited",
+    text: "Due Nudge uses the customer, invoice, balance and communication data needed for collections—not unrelated ERP records. Optional AI features remain off until an administrator enables them.",
   },
   {
-    title: "Data subject requests",
-    text: "Exporting or deleting contact details and message history on request is planned. Financial records required by law remain in your ERP.",
-    status: "Planned",
+    title: "Handle rights requests through your process",
+    text: "For data held in your ERPNext environment, your authorized team locates and handles access, correction or deletion requests under your policies and legal obligations. Contact MicroNXT for requests involving data it processes on your behalf.",
   },
   {
-    title: "Subprocessor transparency",
-    text: "A current subprocessor list is available, with notice before new subprocessors are added.",
+    title: "Retention follows the deployment",
+    text: "ERPNext installations use your ERP environment and its configured records and backup policies. Dedicated automated retention and data-subject request tools for a separate hosted service are not available yet.",
+    status: "Hosted service planned",
   },
   {
-    title: "Data residency",
-    text: "India, EU and Middle East hosting options depend on the connected-service deployment and Enterprise plan.",
-    status: "Deployment dependent",
+    title: "Review every data flow",
+    text: "Messaging, payment gateways and any enabled AI provider may process limited data under their own service terms. Request the current provider list and review applicable contracts and transfer safeguards.",
   },
 ];
 
@@ -330,7 +328,12 @@ const securityFaq = [
   {
     question: "Where is our data stored?",
     answer:
-      "For ERPNext deployments, data stays inside your ERP. Connected-service options for other ERPs are planned and will depend on the selected deployment model.",
+      "For ERPNext deployments, collection records stay in your ERPNext environment and inherit its configured hosting location, access and backup controls. A separate connected service for other ERPs is planned; its data flows and hosting details will be confirmed before launch.",
+  },
+  {
+    question: "Does using ERPNext make us GDPR or DPDP compliant?",
+    answer:
+      "No. ERPNext can provide controls for data stored in your environment, but using it does not by itself make your organization compliant. Your organization remains responsible for its legal basis, notices, retention, security configuration and handling of rights requests. Due Nudge's processing role and safeguards should be reviewed for your deployment and documented in the applicable agreement and DPA.",
   },
   {
     question: "How do we stop everything in an emergency?",
@@ -845,10 +848,33 @@ export default function SecurityPage() {
 
       <SecuritySection
         id="privacy-compliance"
-        intro="Privacy and compliance practices are designed around clear roles, limited purpose and customer choice."
-        title="Privacy and compliance"
+        intro="GDPR and India's DPDP Act set obligations for organizations and their processors. ERPNext can provide controls, but it does not make an implementation compliant by itself."
+        title="Privacy responsibilities by deployment"
       >
         <PointGrid points={privacyPoints} columns="sm:grid-cols-2 lg:grid-cols-3" />
+        <Card className="mt-6 border-brand/30 bg-blue-50/40">
+          <h3 className="font-semibold text-ink">
+            Compliance is shared responsibility—not a certification
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed text-secondary">
+            Configure ERPNext and the connected communication and payment
+            services for your policies, document the data flows, and confirm
+            your legal obligations with your privacy or legal adviser. Due
+            Nudge does not certify your organization as GDPR- or DPDP-compliant.
+            See our{" "}
+            <Link className="font-medium text-brand underline" to="/privacy">
+              Privacy Policy
+            </Link>{" "}
+            or{" "}
+            <Link
+              className="font-medium text-brand underline"
+              to="/contact?topic=security"
+            >
+              contact us
+            </Link>{" "}
+            about a DPA or security review.
+          </p>
+        </Card>
       </SecuritySection>
 
       <SecuritySection

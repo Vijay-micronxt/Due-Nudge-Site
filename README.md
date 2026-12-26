@@ -24,33 +24,38 @@ Set `VITE_SITE_URL` to the canonical site origin in Vercel (for example,
 structured data, the sitemap, robots file and legal-page domain references. If
 unset, it temporarily defaults to `https://micronxt.com`.
 
-## Demo form endpoint
+## ERPNext lead integration
 
-Set `VITE_DEMO_FORM_ENDPOINT` in a local `.env.local` file to the URL that
-accepts demo requests as JSON:
+The demo and contact forms submit to the Vercel function at `/api/leads`. It
+verifies each Cloudflare Turnstile token server-side, then creates an ERPNext
+Lead and adds the enquiry details as a CRM Note. Until the required environment
+variables are configured, submissions return an error rather than showing a
+false success message.
+
+Configure these variables in Vercel for each environment:
 
 ```dotenv
-VITE_DEMO_FORM_ENDPOINT=https://your-crm.example/api/demo
+ERPNEXT_URL=https://your-erpnext.example
+ERPNEXT_API_KEY=...
+ERPNEXT_API_SECRET=...
+TURNSTILE_SECRET_KEY=...
+VITE_TURNSTILE_SITE_KEY=...
 ```
 
-If the variable is unset, the demo form logs the submission in the browser
-console and displays its success state. CRM integration remains a TODO.
+For local development, copy `.env.example` to `.env.local` and replace the
+placeholders. The example values are deliberately invalid and cannot submit
+leads.
 
-## Contact form and CAPTCHA
-
-Set `VITE_CONTACT_FORM_ENDPOINT` to the URL that accepts contact requests as
-JSON, and `VITE_TURNSTILE_SITE_KEY` to the public site key for the Cloudflare
-Turnstile invisible widget. The same key can be used by the demo and contact
-forms. Each endpoint must verify the submitted `captchaToken` with Cloudflare
-before accepting a request. Without an endpoint, the contact form logs a sample
-submission to the browser console.
+Keep ERPNext credentials and the Turnstile secret server-side: do not prefix
+them with `VITE_`. Use a dedicated ERPNext API user with permission to create
+Lead records. The Turnstile site key is public and is used by the browser.
+Run `vercel dev` (with the environment variables configured) to test the API
+function locally; `npm run dev` only serves the Vite frontend.
 
 ## Remaining TODOs and placeholders
 
-- Connect the demo form to the CRM by configuring `VITE_DEMO_FORM_ENDPOINT`.
-- Configure `VITE_CONTACT_FORM_ENDPOINT`, `VITE_TURNSTILE_SITE_KEY` and
-  server-side Cloudflare Turnstile token verification before enabling the
-  contact form in production.
+- Configure and verify the ERPNext and Turnstile environment variables in
+  Vercel before enabling lead capture in production.
 - Confirm each connector's availability for the customer's system, edition and
   region during a demo.
 - Replace sample product mock-up data only with approved, verified product data.

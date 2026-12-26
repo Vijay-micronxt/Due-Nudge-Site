@@ -268,20 +268,33 @@ For each message you can see:
 
 ## 11. Privacy & compliance
 
-**Heading:** Built for GDPR and India's DPDP Act.
+**Heading:** Privacy responsibilities by deployment.
 
-- **Clear roles.** You're the data controller. Due Nudge acts as your data processor, with a
-  Data Processing Agreement (DPA) available on request.
-- **Purpose limitation.** Customer contact data is used only to send collection messages you
-  approve and to process the replies.
-- **Retention you control.** Set how long message logs and AI logs are kept; older records are
-  purged automatically.
-- **Data subject requests.** Export or delete a person's contact details and message history on
-  request. Financial records required by law stay in your ERP.
-- **Subprocessor transparency.** A current list of subprocessors (for example WhatsApp provider,
-  AI provider and hosting) is available, and we notify you before adding new ones.
-- **Data residency.** India, EU and Middle East hosting options for the connected service on the
-  Enterprise plan.
+Do not claim that using ERPNext, or Due Nudge, automatically makes an organization GDPR- or
+DPDP-compliant. Explain the shared responsibilities and the actual deployment boundary:
+
+- **ERPNext deployment.** Collection records remain in the customer's ERPNext environment.
+  Hosting location, access, backups and customer-configured retention controls depend on that
+  ERPNext deployment.
+- **Clear roles.** The customer determines the purposes and lawful basis for customer-data
+  processing and acts as controller / Data Fiduciary. Due Nudge processes service data on the
+  customer's instructions under the agreement and DPA. MicroNXT separately determines how it
+  handles website enquiries and its own customer records.
+- **Purpose limitation.** Use only customer, invoice, balance and communication data needed for
+  collections. Optional AI features remain off until an administrator enables them.
+- **Rights requests.** For data in the customer's ERPNext environment, the customer's authorized
+  team handles access, correction and deletion requests under its policies and applicable
+  obligations. The customer can contact MicroNXT for data processed on its behalf.
+- **Retention.** ERPNext deployments use the customer's ERP environment and its configured
+  records and backup policies. Dedicated automated retention and rights-request tools for a
+  separate hosted service are not available yet.
+- **Other providers.** Messaging, payment gateways and any enabled AI provider may process
+  limited data under their own service terms. Provide the current provider list and document
+  relevant contracts and transfer safeguards; do not promise advance change notices unless that
+  commitment is operational.
+
+Add a clear note that customers should review their configuration and legal obligations with
+their privacy or legal adviser. These website statements are not a certification or legal advice.
 
 ---
 
@@ -411,8 +424,9 @@ Check each point. Remove or reword anything that isn't true yet.
   launch", or publish it only when the hosted service exists.
 - [ ] **Enterprise SSO (SAML/OIDC, SCIM)**: not built. Keep "(Enterprise plan)" only once it is
   on the roadmap with a date; otherwise remove the bullet.
-- [ ] **Retention controls and data-subject export/delete**: planned (Phase 6, item 8), not built.
-  Reword to "planned" or build it before claiming.
+- [ ] **Retention controls and data-subject export/delete**: ERPNext installations use the
+  customer's ERP environment and configured policies; automated controls for a separate hosted
+  service are planned (Phase 6, item 8), not built. Do not imply automated management is live.
 - [ ] **"No third-party scripts in the app", "strict security headers", "dependencies monitored"**:
   confirm the Amplify app's headers and turn on Dependabot before claiming.
 - [ ] **"Provider confirms it doesn't train on API data"**: check the current terms of each AI

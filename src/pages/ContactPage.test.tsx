@@ -41,7 +41,23 @@ afterEach(() => {
 describe("ContactPage", () => {
   it("preselects query topics, validates required fields, blocks honeypot submissions, and submits", async () => {
     const warning = vi.spyOn(console, "warn").mockImplementation(() => {});
-    const info = vi.spyOn(console, "info").mockImplementation(() => {});
+    vi.stubEnv("VITE_TURNSTILE_SITE_KEY", "test-site-key");
+    let provideToken: ((token: string) => void) | undefined;
+    window.turnstile = {
+      render(_container, options) {
+        provideToken = options.callback;
+        return "test-widget";
+      },
+      execute() {
+        provideToken?.("test-token");
+      },
+      reset() {},
+      remove() {},
+    };
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockResolvedValue(new Response("", { status: 201 }));
+    vi.stubGlobal("fetch", fetchMock);
     const { container } = renderContact("/contact?topic=security");
 
     expect(
@@ -65,11 +81,19 @@ describe("ContactPage", () => {
     fireEvent.change(honeypot, { target: { value: "" } });
     fireEvent.click(screen.getByRole("button", { name: "Send message" }));
     expect(await screen.findByText("Thanks, Maya.")).toBeTruthy();
-    expect(info).toHaveBeenCalled();
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/leads",
+      expect.objectContaining({ method: "POST" }),
+    );
+    expect(JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body))).toMatchObject({
+      captchaToken: "test-token",
+      formType: "contact",
+      topic: "Security & privacy",
+      website: "",
+    });
   }, 20_000);
 
-  it("requires a Turnstile site key when an endpoint is configured", async () => {
-    vi.stubEnv("VITE_CONTACT_FORM_ENDPOINT", "https://forms.example/contact");
+  it("requires a Turnstile site key before submission", async () => {
     vi.stubEnv("VITE_TURNSTILE_SITE_KEY", "");
     renderContact();
     fillRequiredFields();
@@ -81,8 +105,7 @@ describe("ContactPage", () => {
     ).toBeTruthy();
   });
 
-  it("sends a Turnstile token and reports endpoint failures", async () => {
-    vi.stubEnv("VITE_CONTACT_FORM_ENDPOINT", "https://forms.example/contact");
+  it("sends a Turnstile token and reports API failures", async () => {
     vi.stubEnv("VITE_TURNSTILE_SITE_KEY", "test-site-key");
     let provideToken: ((token: string) => void) | undefined;
     window.turnstile = {
@@ -111,9 +134,11 @@ describe("ContactPage", () => {
       await screen.findByText(/Something went wrong sending your message/),
     ).toBeTruthy();
     expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0]?.[0]).toBe("/api/leads");
     const request = fetchMock.mock.calls[0]?.[1];
     expect(JSON.parse(String(request?.body))).toMatchObject({
       captchaToken: "test-token",
+      formType: "contact",
       topic: "",
       system: "",
     });

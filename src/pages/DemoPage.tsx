@@ -68,7 +68,6 @@ export default function DemoPage() {
   >("disabled");
   const pendingPayloadRef = useRef<Record<string, string> | null>(null);
   const captchaRef = useRef<InvisibleTurnstileHandle>(null);
-  const endpoint = import.meta.env.VITE_DEMO_FORM_ENDPOINT;
   const captchaSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
 
   useEffect(() => {
@@ -94,19 +93,13 @@ export default function DemoPage() {
     async (payload: Record<string, string>) => {
       setSubmitting(true);
       try {
-        if (endpoint) {
-          const response = await fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
-          });
-          if (!response.ok) {
-            throw new Error(`Demo request failed with status ${response.status}.`);
-          }
-        } else {
-          const { captchaToken: _captchaToken, ...logPayload } = payload;
-          // TODO: connect the CRM by setting VITE_DEMO_FORM_ENDPOINT.
-          console.info("Demo request:", logPayload);
+        const response = await fetch("/api/leads", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!response.ok) {
+          throw new Error(`Demo request failed with status ${response.status}.`);
         }
         setSubmitted(true);
       } catch (error) {
@@ -120,7 +113,7 @@ export default function DemoPage() {
         captchaRef.current?.reset();
       }
     },
-    [endpoint],
+    [],
   );
 
   const handleCaptchaToken = useCallback(
@@ -196,36 +189,33 @@ export default function DemoPage() {
       return;
     }
 
-    if (endpoint && !captchaSiteKey) {
+    if (!captchaSiteKey) {
       setSubmitError("Form security verification isn't configured yet.");
       return;
     }
 
     const payload: Record<string, string> = {};
     for (const [name, entry] of data.entries()) {
-      if (name !== "website") payload[name] = String(entry).trim();
+      payload[name] = String(entry).trim();
     }
+    payload.formType = "demo";
     payload.system = system;
 
-    if (captchaSiteKey) {
-      if (captchaStatus !== "ready" || !captchaRef.current) {
-        setSubmitError("The security check is not ready. Please try again in a moment.");
-        return;
-      }
-      pendingPayloadRef.current = payload;
-      setSubmitting(true);
-      try {
-        captchaRef.current.execute();
-      } catch (error) {
-        console.error("Could not start Cloudflare Turnstile.", error);
-        pendingPayloadRef.current = null;
-        setSubmitting(false);
-        setSubmitError("The security check could not start. Please try again.");
-      }
+    if (captchaStatus !== "ready" || !captchaRef.current) {
+      setSubmitError("The security check is not ready. Please try again in a moment.");
       return;
     }
 
-    void sendDemoRequest(payload);
+    pendingPayloadRef.current = payload;
+    setSubmitting(true);
+    try {
+      captchaRef.current.execute();
+    } catch (error) {
+      console.error("Could not start Cloudflare Turnstile.", error);
+      pendingPayloadRef.current = null;
+      setSubmitting(false);
+      setSubmitError("The security check could not start. Please try again.");
+    }
   }
 
   return (

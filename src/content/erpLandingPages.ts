@@ -12,6 +12,22 @@ export type ErpLandingPage = {
 
 export const erpLandingPages: ErpLandingPage[] = [
   {
+    slug: "erpnext",
+    system: "ERPNext",
+    title: "Accounts Receivable Automation for ERPNext",
+    description:
+      "Explore accounts receivable automation for ERPNext: invoice reminders, secure payment links and verified payment updates inside your ERPNext environment. Confirm your version and deployment.",
+    heading: "Accounts receivable automation for ERPNext",
+    intro:
+      "Due Nudge is designed to run as an app in your ERPNext environment. Give your finance team a consistent way to prepare, approve and automate invoice follow-up without moving receivables into a separate system.",
+    audience:
+      "For finance teams managing customer accounts, invoices, credit notes, advances and payments in ERPNext, the ERP remains the source of truth for balances and collection activity.",
+    workflow:
+      "Due Nudge scans open receivables, applies recorded credits and payments, and checks the balance again before sending. Configure reminder stages and approval modes, then use gateway-confirmed payments to create a Payment Entry and stop further chasing.",
+    demoPrompt:
+      "Tell us your ERPNext version, hosting arrangement, company structure and payment gateway. We'll review how Due Nudge fits your environment and confirm the setup before implementation.",
+  },
+  {
     slug: "microsoft-dynamics-365",
     system: "Microsoft Dynamics 365",
     title: "Accounts Receivable Automation for Dynamics 365",

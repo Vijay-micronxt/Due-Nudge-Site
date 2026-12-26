@@ -252,7 +252,6 @@ export default function ContactPage() {
   const [captchaStatus, setCaptchaStatus] = useState<CaptchaStatus>("disabled");
   const pendingPayloadRef = useRef<ContactPayload | null>(null);
   const captchaRef = useRef<InvisibleTurnstileHandle>(null);
-  const endpoint = import.meta.env.VITE_CONTACT_FORM_ENDPOINT;
   const captchaSiteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
 
   useEffect(() => {
@@ -285,18 +284,13 @@ export default function ContactPage() {
       setSubmitError("");
       setSubmitting(true);
       try {
-        if (endpoint) {
-          const response = await fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
-          });
-          if (!response.ok) {
-            throw new Error(`Contact request failed with status ${response.status}.`);
-          }
-        } else {
-          const { captchaToken: _captchaToken, ...logPayload } = payload;
-          console.info("Contact form submission (sample submission):", logPayload);
+        const response = await fetch("/api/leads", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!response.ok) {
+          throw new Error(`Contact request failed with status ${response.status}.`);
         }
         setSubmitted(true);
       } catch (error) {
@@ -310,7 +304,7 @@ export default function ContactPage() {
         captchaRef.current?.reset();
       }
     },
-    [endpoint],
+    [],
   );
 
   const handleCaptchaToken = useCallback(
@@ -389,7 +383,7 @@ export default function ContactPage() {
       return;
     }
 
-    if (endpoint && !captchaSiteKey) {
+    if (!captchaSiteKey) {
       setSubmitError(
         "Contact form security verification isn't configured yet. Please email hello@micronxt.com.",
       );
@@ -398,33 +392,30 @@ export default function ContactPage() {
 
     const payload: ContactPayload = {};
     for (const [name, entry] of data.entries()) {
-      if (name !== "website") payload[name] = String(entry).trim();
+      payload[name] = String(entry).trim();
     }
+    payload.formType = "contact";
     payload.topic = topic;
     payload.system = system;
     setFirstName(value("fullName").split(/\s+/)[0]);
 
-    if (captchaSiteKey) {
-      if (captchaStatus !== "ready" || !captchaRef.current) {
-        setSubmitError("The security check is not ready. Please try again in a moment.");
-        return;
-      }
-      pendingPayloadRef.current = payload;
-      setSubmitting(true);
-      try {
-        captchaRef.current.execute();
-      } catch (error) {
-        console.error("Could not start Cloudflare Turnstile.", error);
-        pendingPayloadRef.current = null;
-        setSubmitting(false);
-        setSubmitError(
-          "The security check could not start. Please try again, or email hello@micronxt.com.",
-        );
-      }
+    if (captchaStatus !== "ready" || !captchaRef.current) {
+      setSubmitError("The security check is not ready. Please try again in a moment.");
       return;
     }
 
-    void sendContactRequest(payload);
+    pendingPayloadRef.current = payload;
+    setSubmitting(true);
+    try {
+      captchaRef.current.execute();
+    } catch (error) {
+      console.error("Could not start Cloudflare Turnstile.", error);
+      pendingPayloadRef.current = null;
+      setSubmitting(false);
+      setSubmitError(
+        "The security check could not start. Please try again, or email hello@micronxt.com.",
+      );
+    }
   }
 
   return (
